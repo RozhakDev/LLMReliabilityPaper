@@ -1,0 +1,46 @@
+% Identitas dokumen dan data kepenulisan
+\title{Reliability Challenges in LLM-as-a-Judge: A Review of Human Agreement, Evaluation Bias, and Prompt Sensitivity}
+
+% Pilihan format blok kepenulisan:
+% \uniqueAffiliationtrue  : Format standar (afiliasi tertera di bawah nama masing-masing)
+% \uniqueAffiliationfalse : Format terpusat ringkas (authblk)
+\newif\ifuniqueAffiliation
+\uniqueAffiliationfalse
+
+\ifuniqueAffiliation
+    \author{
+        Rozhak\thanks{Corresponding author: \texttt{rozhak@student.telkomuniversity.ac.id}} \\
+        Telkom University \\
+        \texttt{rozhak@student.telkomuniversity.ac.id} \\
+        \And
+        Andi Prademon Yunus \\
+        Telkom University \\
+        \texttt{andiay@telkomuniversity.ac.id} \\
+        \And
+        Nisrina Hanifa Setiono \\
+        Telkom University \\
+        \texttt{nisrinahanifas@telkomuniversity.ac.id} \\
+    }
+\else
+    \usepackage{authblk}
+    \renewcommand\Authfont{\bfseries}
+    \setlength{\affilsep}{0.2em}
+    % Aktifkan kembali baris berikut bila ORCID resmi penulis sudah tersedia:
+    % \newbox{\orcid}\sbox{\orcid}{\includegraphics[scale=0.06]{orcid.pdf}}
+
+    \author{Rozhak\thanks{Corresponding author: \texttt{rozhak@student.telkomuniversity.ac.id}}}
+    \author{Andi Prademon Yunus\thanks{\texttt{andiay@telkomuniversity.ac.id}}}
+    \author{Nisrina Hanifa Setiono\thanks{\texttt{nisrinahanifas@telkomuniversity.ac.id}}}
+    \affil{Telkom University}
+\fi
+
+% Header halaman
+\renewcommand{\shorttitle}{Reliability Challenges in LLM-as-a-Judge}
+
+% Metadata berkas PDF
+\hypersetup{
+    pdftitle={Reliability Challenges in LLM-as-a-Judge: A Review of Human Agreement, Evaluation Bias, and Prompt Sensitivity},
+    pdfsubject={cs.CL, cs.AI},
+    pdfauthor={Rozhak, Andi Prademon Yunus, Nisrina Hanifa Setiono},
+    pdfkeywords={LLM-as-a-Judge, Human Agreement, Position Bias, Prompt Sensitivity, Reliability},
+}
