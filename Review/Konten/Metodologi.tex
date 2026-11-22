@@ -1,28 +1,47 @@
 \section{Methods}
 \label{sec:methods}
 
+This paper presents a narrative literature review structured around thematic synthesis, without claiming systematic-review or PRISMA compliance. The subsections below outline the search scope, publication sources, eligibility criteria, and thematic classification of the reviewed corpus.
+
 \subsection{Search Strategy and Corpus Scope}
 \label{subsec:search_strategy}
 
-\lipsum[4]
+We gathered the literature through an iterative, exploratory search on \textit{LLM-as-a-Judge} reliability, covering evaluation paradigms, human agreement, evaluation bias, prompt sensitivity, and multilingual or domain-specific judging. Reference tracing (snowballing) from foundational benchmarks, diagnostic audits, and prior surveys identified additional studies. Because discovery was exploratory and did not rely on a fixed Boolean query, individual search dates and initial retrieval counts were not recorded.
+
+The corpus spans English-language works published or posted between 2023 and November 2026. The 2023 starting year marks the introduction of foundational \textit{LLM-as-a-Judge} benchmarks for open-ended evaluation. In total, 42 full-text manuscripts were initially collected. Excluding one withdrawn arXiv preprint during verification (Section~\ref{subsec:eligibility}) left 41 studies: 3 from 2023, 2 from 2024, 18 from 2025, and 18 from 2026.
 
 \subsection{Sources and Database Coverage}
 \label{subsec:sources}
 
-\lipsum[5]
+The 41 reviewed studies span peer-reviewed venues and open preprint archives. Twenty-nine are published or in-press peer-reviewed works. Twenty appear in Association for Computational Linguistics (ACL) venues, covering main proceedings, Findings, and workshops across ACL, EMNLP, IJCNLP-AACL, GEM/GEM$^2$, and GroundLM. Six were published at machine learning conferences and workshops (NeurIPS, ICLR, the Building Trust Workshop at ICLR, and COLM), and three are journal articles (two published, one in press).
+
+The remaining 12 studies are arXiv preprints: 3 record conference acceptance in their arXiv metadata (IJCNLP-AACL 2025, DASFAA 2026, and ICML 2026), and 9 list no publication venue. Active preprints were retained because recent 2025--2026 diagnostic audits, measurement critiques, and scoping reviews often appear on arXiv before formal publication. Throughout the synthesis, preprints are distinguished from peer-reviewed studies. For every collected manuscript, authorship, venue notices, and archive status were verified directly against the primary PDF and hosting record as of November 2026.
 
 \subsection{Eligibility Criteria}
 \label{subsec:eligibility}
 
-\lipsum[6]
+A study was included in the review if it met four criteria:
 \begin{enumerate}
-	\item Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-	\item Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-	\item Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.
-	\item Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.
+	\item It directly examines \textit{LLM-as-a-Judge} or LLM-based automatic evaluation through empirical experiments, diagnostic benchmarks, bias mitigation studies, methodological analyses, or literature surveys.
+	\item It addresses evaluator reliability, including human agreement, evaluation bias, prompt sensitivity, measurement validity, or multilingual and domain-specific judging.
+	\item It is an English-language full-text manuscript published or posted between 2023 and November 2026, including English-language studies of multilingual judging.
+	\item Its full text, bibliographic metadata, and active hosting status are verifiable from the primary PDF and repository record.
 \end{enumerate}
+
+Works addressing only text generation, general evaluation outside the \textit{LLM-as-a-Judge} paradigm, duplicate versions, and unverifiable or withdrawn records were ineligible. One full-text PDF was retained per study so that preprint and published versions were not counted twice. During verification of the 42 collected manuscripts, we excluded one arXiv preprint (\texttt{arXiv:2606.19544}) after arXiv administrative records showed withdrawal for failing research content quality standards. This left 41 studies for review. Out-of-scope papers discarded during exploratory searching were not counted.
 
 \subsection{Thematic Classification}
 \label{subsec:classification}
 
-\lipsum[7]
+All 41 retained studies were read in full and logged in a structured review matrix. Extracted details covered bibliographic metadata, research objectives, evaluation paradigms (pointwise, pairwise, listwise, reference-guided, or multi-judge), and judge models. Datasets and benchmarks, evaluation metrics, experimental setups, main findings with page references, and reported limitations were also documented.
+
+We organized the corpus into five overlapping thematic categories:
+\begin{enumerate}
+	\item \textit{Human Agreement and Evaluation Validity}: human-LLM alignment, chance-corrected metrics, annotator uncertainty, construct validity, and inter-LLM consensus.
+	\item \textit{Position Bias and Other Evaluation Biases}: order effects in pairwise, listwise, and rubric-based pointwise judging, alongside verbosity, formatting, self- or family-preference, and debate-induced bias amplification.
+	\item \textit{Prompt Sensitivity and Evaluation Robustness}: stability under paraphrases, template and output-format shifts, grading scales, prompting strategies, format generalization in fine-tuned judges, and post-decision sycophancy.
+	\item \textit{Reliability, Consistency, and Evaluation Methodology}: run-to-run repeatability, statistical justification tests, Item Response Theory diagnostics, metric reporting rules, conceptual critiques, and prior surveys.
+	\item \textit{Multilingual and Related Evaluation Challenges}: cross-lingual consistency, low-resource score inflation, code-switching, non-English benchmarks, and specialized clinical or multimodal judging.
+\end{enumerate}
+
+Because empirical audits often examine interacting failure modes within a single experiment, a study could belong to more than one category. The first three categories structure the thematic analyses in Section~\ref{sec:results_discussion}. Methodological and multilingual studies support both the cross-cutting synthesis in Section~\ref{sec:results_discussion} and the open challenges in Section~\ref{sec:future_challenges}. This grouping supports direct comparison of methods, converging patterns, and conflicting findings across studies instead of isolated paper-by-paper summaries.
