@@ -239,14 +239,14 @@
 	file = {PDF:C\:\\Users\\USER\\Zotero\\storage\\TKTNVV5L\\Yagubyan - The Coin Flip Judge Reliability and Bias in LLM-as-a-Judge Evaluation.pdf:application/pdf},
 }
 
-@misc{zhengJudgingLLMasaJudgeMTBench2023a,
+@inproceedings{zhengJudgingLLMasaJudgeMTBench2023a,
 	title = {Judging {LLM}-as-a-{Judge} with {MT}-{Bench} and {Chatbot} {Arena}},
 	url = {http://arxiv.org/abs/2306.05685},
 	doi = {10.48550/arXiv.2306.05685},
 	abstract = {Evaluating large language model (LLM) based chat assistants is challenging due to their broad capabilities and the inadequacy of existing benchmarks in measuring human preferences. To address this, we explore using strong LLMs as judges to evaluate these models on more open-ended questions. We examine the usage and limitations of LLM-as-a-judge, including position, verbosity, and self-enhancement biases, as well as limited reasoning ability, and propose solutions to mitigate some of them. We then verify the agreement between LLM judges and human preferences by introducing two benchmarks: MT-bench, a multi-turn question set; and Chatbot Arena, a crowdsourced battle platform. Our results reveal that strong LLM judges like GPT-4 can match both controlled and crowdsourced human preferences well, achieving over 80\% agreement, the same level of agreement between humans. Hence, LLM-as-a-judge is a scalable and explainable way to approximate human preferences, which are otherwise very expensive to obtain. Additionally, we show our benchmark and traditional benchmarks complement each other by evaluating several variants of LLaMA and Vicuna. The MT-bench questions, 3K expert votes, and 30K conversations with human preferences are publicly available at https: //github.com/lm-sys/FastChat/tree/main/fastchat/llm\_judge.},
 	language = {en},
 	urldate = {2026-11-16},
-	publisher = {arXiv},
+	booktitle = {37th Conference on Neural Information Processing Systems (NeurIPS 2023) Track on Datasets and Benchmarks},
 	author = {Zheng, Lianmin and Chiang, Wei-Lin and Sheng, Ying and Zhuang, Siyuan and Wu, Zhanghao and Zhuang, Yonghao and Lin, Zi and Li, Zhuohan and Li, Dacheng and Xing, Eric P. and Zhang, Hao and Gonzalez, Joseph E. and Stoica, Ion},
 	month = dec,
 	year = {2023},
@@ -256,7 +256,7 @@
 	file = {PDF:C\:\\Users\\USER\\Zotero\\storage\\2EZL6YTU\\Zheng et al. - 2023 - Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena.pdf:application/pdf},
 }
 
-@misc{thakurJudgingJudgesEvaluating2025a,
+@inproceedings{thakurJudgingJudgesEvaluating2025a,
 	title = {Judging the {Judges}: {Evaluating} {Alignment} and {Vulnerabilities} in {LLMs}-as-{Judges}},
 	shorttitle = {Judging the {Judges}},
 	url = {http://arxiv.org/abs/2406.12624},
@@ -264,7 +264,9 @@
 	abstract = {The LLM-as-a-judge paradigm offers a potential solution to scalability issues in human evaluation of large language models (LLMs), but there are still many open questions about its strengths, weaknesses, and potential biases. This study investigates thirteen models, ranging in size and family, as ‘judge models’ evaluating answers from nine base and instructiontuned ‘exam-taker models’. We find that only the best (and largest) models show reasonable alignment with humans, though they still differ with up to 5 points from human-assigned scores. Our research highlights the need for alignment metrics beyond percent agreement, as judges with high agreement can still assign vastly different scores. We also find that smaller models and the lexical metric contains can provide a reasonable signal in ranking the exam-taker models. Further error analysis reveals vulnerabilities in judge models, such as sensitivity to prompt complexity and a bias toward leniency. Our findings show that even the best judge models differ from humans in this fairly sterile setup, indicating that caution is warranted when applying judge models in more complex scenarios.},
 	language = {en},
 	urldate = {2026-11-16},
-	publisher = {arXiv},
+	booktitle = {Proceedings of the Fourth Workshop on Generation, Evaluation and Metrics ({GEM}$^2$ 2025)},
+	publisher = {Association for Computational Linguistics},
+	pages = {404--430},
 	author = {Thakur, Aman Singh and Choudhary, Kartik and Ramayapally, Venkat Srinik and Vaidyanathan, Sankaran and Hupkes, Dieuwke},
 	month = aug,
 	year = {2025},
@@ -274,7 +276,7 @@
 	file = {PDF:C\:\\Users\\USER\\Zotero\\storage\\6SBSTPSA\\Thakur et al. - 2025 - Judging the Judges Evaluating Alignment and Vulnerabilities in LLMs-as-Judges.pdf:application/pdf},
 }
 
-@misc{weiSystematicEvaluationLLMasaJudge2025a,
+@inproceedings{weiSystematicEvaluationLLMasaJudge2025a,
 	title = {Systematic {Evaluation} of {LLM}-as-a-{Judge} in {LLM} {Alignment} {Tasks}: {Explainable} {Metrics} and {Diverse} {Prompt} {Templates}},
 	shorttitle = {Systematic {Evaluation} of {LLM}-as-a-{Judge} in {LLM} {Alignment} {Tasks}},
 	url = {http://arxiv.org/abs/2408.13006},
@@ -282,7 +284,7 @@
 	abstract = {LLM-as-a-Judge has been widely applied to evaluate and compare different LLM alignmnet approaches (e.g., RLHF and DPO). However, concerns regarding its reliability have emerged, due to LLM judges’ biases and inconsistent decisionmaking. Previous research has developed evaluation frameworks to assess reliability of LLM judges and their alignment with human preferences. However, the employed evaluation metrics often lack adequate explainability and fail to address LLM internal inconsistency. Additionally, existing studies inadequately explore the impact of various prompt templates when applying LLM-as-a-Judge methods, leading to potentially inconsistent comparisons between different alignment algorithms. In this work, we systematically evaluate LLM-as-a-Judge on alignment tasks by defining more theoretically interpretable evaluation metrics and explicitly mitigating LLM internal inconsistency from reliability metrics. We develop an open-source framework to evaluate, compare, and visualize the reliability and alignment of LLM judges, which facilitates practitioners to choose LLM judges for alignment tasks. In the experiments, we examine effects of diverse prompt templates on LLM-judge reliability and also demonstrate our developed framework by comparing various LLM judges on two common alignment datasets (i.e., TL;DR Summarization and HH-RLHF-Helpfulness). Our results indicate a significant impact of prompt templates on LLM judge performance, as well as a mediocre alignment level between the tested LLM judges and human evaluators.},
 	language = {en},
 	urldate = {2026-11-16},
-	publisher = {arXiv},
+	booktitle = {Building Trust Workshop at ICLR 2025},
 	author = {Wei, Hui and He, Shenghua and Xia, Tian and Liu, Fei and Wong, Andy and Lin, Jingyang and Han, Mei},
 	month = mar,
 	year = {2025},
@@ -292,7 +294,7 @@
 	file = {PDF:C\:\\Users\\USER\\Zotero\\storage\\VDGEGX6Y\\Wei et al. - 2025 - Systematic Evaluation of LLM-as-a-Judge in LLM Alignment Tasks Explainable Metrics and Diverse Prom.pdf:application/pdf},
 }
 
-@misc{elangovanCorrelationImpactHuman2025,
+@inproceedings{elangovanCorrelationImpactHuman2025,
 	title = {Beyond correlation: {The} {Impact} of {Human} {Uncertainty} in {Measuring} the {Effectiveness} of {Automatic} {Evaluation} and {LLM}-as-a-{Judge}},
 	shorttitle = {Beyond correlation},
 	url = {http://arxiv.org/abs/2410.03775},
@@ -300,7 +302,7 @@
 	abstract = {The effectiveness of automatic evaluation of generative models is typically measured by comparing the labels generated via automation with labels by humans using correlation metrics. However, metrics like Krippendorff’s α and Randolph’s κ were originally designed to measure the reliability of human labeling, thus make assumptions about typical human labeling behavior, and these assumptions may not be applicable to machine generated labels. In this paper, we show how relying on a single aggregate correlation score can obscure fundamental differences between human labels and those from automatic evaluation, including LLM-asa-Judge. Specifically, we demonstrate that when the proportion of samples with variation or uncertainty in human assigned labels is relatively high, machine labels (generated by automatic evaluation methods) may superficially appear to have similar or better correlation with the human majority label compared to the human-to-human (HH) correlation. This can create the illusion that labels from automatic evaluation approximates the human majority label. However, as the proportion of samples with consistent human labels increases, the correlation between machine and human labels fall well below HH correlation. Based on these findings, we first propose stratifying data by human label uncertainty to provide a more robust analysis of automatic evaluation performance. Second, recognizing that uncertainty and variation are inherent in perception-based human evaluations, such as those involving attitudes or preferences, we introduce a new metric - binned Jensen-Shannon Divergence for perception for such scenarios to better measure the effectiveness of automatic evaluations. Third, we present visualization techniques – perception charts, to contextualize correlation measures appropriately and to show the strengths and limitations of automatic evaluation. We have open-sourced our analysis and visualization tools at https://github.com/amazon-science/BeyondCorrelation.},
 	language = {en},
 	urldate = {2026-11-16},
-	publisher = {arXiv},
+	booktitle = {International Conference on Learning Representations (ICLR 2025)},
 	author = {Elangovan, Aparna and Xu, Lei and Ko, Jongwoo and Elyasi, Mahsa and Liu, Ling and Bodapati, Sravan and Roth, Dan},
 	month = jan,
 	year = {2025},
@@ -449,7 +451,7 @@
 	file = {PDF:C\:\\Users\\USER\\Zotero\\storage\\L8NH499D\\Choi et al. - 2026 - Diagnosing the Reliability of LLM-as-a-Judge via Item Response Theory.pdf:application/pdf},
 }
 
-@misc{soumikJudgingJudgesSystematic2026,
+@article{soumikJudgingJudgesSystematic2026,
 	title = {Judging the {Judges}: {A} {Systematic} {Evaluation} of {Bias} {Mitigation} {Strategies} in {LLM}-as-a-{Judge} {Pipelines}},
 	shorttitle = {Judging the {Judges}},
 	url = {http://arxiv.org/abs/2604.23178},
@@ -457,7 +459,7 @@
 	abstract = {LLM-as-a-Judge has become the dominant paradigm for evaluating language model outputs, yet LLM judges exhibit systematic biases that compromise evaluation reliability. We present a comprehensive empirical study comparing nine debiasing strategies across five judge models from four provider families (Google, Anthropic, OpenAI, Meta), three benchmarks (MT-Benchn=400, LLMBarn=200, customn=375), and four bias types. Our headline practical finding is that a mid-tier model with the right debiasing can outperform frontier judges at a fraction of the cost: Gemini 2.5 Flash with the Combined Budget strategy achieves the highest agreement of any configuration we tested (71.0\%,κ= 0.549, p {\textless}0.0001) at∼\$0.001 per evaluation, roughly15×cheaper than the strongest frontier configuration (Claude Sonnet 4 with the same strategy at69.5\%,∼\$0.015 per evaluation). Our other key findings: (1) Style bias is the dominant bias (0.10–0.76 baseline across all models, mostly favoring markdown over plain prose), far exceeding position bias (≤0.04), yet has received minimal research attention. (2) Verbosity bias is heterogeneous across models when measured length-aware: Llama, Gemini Pro, and Gemini Flash show classical verbosity bias (+0.24to+0.44, prefer longer), Claude Sonnet 4 shows the opposite (−0.12, prefer concise), and GPT-4o is essentially neutral (−0.04); on truncation controls all models correctly prefer the genuinely complete response (0.88–1.00 accuracy), so the expansion-pair preferences cannot be reduced to length-only effects. (3) Debiasing is statistically beneficial for multiple models: Claude S8 (+11.5pp,p {\textless}0.0001), Flash S8 (+7.5pp,p {\textless}0.0001), Claude S5 (+7.3pp,p= 0.0009) survive Holm-Bonferroni correction; Flash S1 (+4.7pp, p= 0.004) and Llama S8 (+4.5pp,p= 0.011) are significant before correction; Pro and GPT-4o show smaller, non-significant directional gains. We release our evaluation framework, the 375-pair controlled dataset (now including round-robin MODEL\_ORIGIN and position-mirrored STYLE pairs), and per-instance cached results for all 9 strategies.},
 	language = {en},
 	urldate = {2026-11-16},
-	publisher = {arXiv},
+	journal = {Transactions on Machine Learning Research},
 	author = {Soumik, Sadman Kabir},
 	month = jun,
 	year = {2026},
