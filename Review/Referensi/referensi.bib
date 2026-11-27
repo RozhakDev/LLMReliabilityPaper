@@ -346,7 +346,7 @@
 	file = {PDF:C\:\\Users\\USER\\Zotero\\storage\\MJNLN9GT\\Calderon et al. - 2025 - The Alternative Annotator Test for LLM-as-a-Judge How to Statistically Justify Replacing Human Anno.pdf:application/pdf},
 }
 
-@misc{pombalMPrometheusSuiteOpen2025a,
+@inproceedings{pombalMPrometheusSuiteOpen2025a,
 	title = {M-{Prometheus}: {A} {Suite} of {Open} {Multilingual} {LLM} {Judges}},
 	shorttitle = {M-{Prometheus}},
 	url = {http://arxiv.org/abs/2504.04953},
@@ -354,7 +354,7 @@
 	abstract = {The use of language models for automatically evaluating long-form text (LLM-as-a-judge) is becoming increasingly common, yet most LLM judges are optimized exclusively for English, with strategies for enhancing their multilingual evaluation capabilities remaining largely unexplored in the current literature. This has created a disparity in the quality of automatic evaluation methods for non-English languages, ultimately hindering the development of models with better multilingual capabilities. To bridge this gap, we introduce M-Prometheus, a suite of open-weight LLM judges ranging from 3B to 14B parameters that can provide both direct assessment and pairwise comparison feedback on multilingual outputs. M-Prometheus models outperform state-of-the-art open LLM judges on multilingual reward benchmarks spanning more than 20 languages, as well as on literary machine translation (MT) evaluation covering 4 language pairs. Furthermore, M-Prometheus models can be leveraged at decoding time to significantly improve generated outputs across all 3 tested languages, showcasing their utility for the development of better multilingual models. Lastly, through extensive ablations, we identify the key factors for obtaining an effective multilingual judge, including backbone model selection and training on synthetic multilingual feedback data instead of translated data. We release our models, training dataset, and code.},
 	language = {en},
 	urldate = {2026-11-16},
-	publisher = {arXiv},
+	booktitle = {Conference on Language Modeling (COLM 2025)},
 	author = {Pombal, José and Yoon, Dongkeun and Fernandes, Patrick and Wu, Ian and Kim, Seungone and Rei, Ricardo and Neubig, Graham and Martins, André F. T.},
 	month = oct,
 	year = {2025},
@@ -363,7 +363,7 @@
 	file = {PDF:C\:\\Users\\USER\\Zotero\\storage\\JU5Z537Z\\Pombal et al. - 2025 - M-Prometheus A Suite of Open Multilingual LLM Judges.pdf:application/pdf},
 }
 
-@misc{tripathiPairwisePointwiseEvaluating2025,
+@inproceedings{tripathiPairwisePointwiseEvaluating2025,
 	title = {Pairwise or {Pointwise}? {Evaluating} {Feedback} {Protocols} for {Bias} in {LLM}-{Based} {Evaluation}},
 	shorttitle = {Pairwise or {Pointwise}?},
 	url = {http://arxiv.org/abs/2504.14716},
@@ -371,7 +371,7 @@
 	abstract = {Large Language Models (LLMs) are widely used as proxies for human labelers in both training (Reinforcement Learning from AI Feedback) and large-scale response evaluation (LLM-as-a-judge). Alignment and evaluation are critical components in the development of reliable LLMs, and the choice of feedback protocol plays a central role in both but remains understudied. In this work, we show that the choice of feedback protocol for evaluation (absolute scores versus relative preferences) can significantly affect evaluation reliability and induce systematic biases. In the context of LLM-as-a-judge evaluation, we show that pairwise protocols are more vulnerable to distracted evaluation. Generator models can exploit spurious attributes (or distractor features) favored by the LLM judge, resulting in inflated scores for lower-quality outputs. We find that absolute scoring is more robust to such manipulation, producing judgments that better reflect response quality and are less influenced by distractor features. Our results demonstrate that generator models can flip preferences by embedding distractor features, skewing LLM-as-a-judge comparisons and leading to inaccurate conclusions about model quality in benchmark evaluations. Pairwise preferences flip in about 35\% of the cases, compared to only 9\% for absolute scores. We offer recommendations for choosing feedback protocols based on dataset characteristics and evaluation objectives.},
 	language = {en},
 	urldate = {2026-11-16},
-	publisher = {arXiv},
+	booktitle = {Conference on Language Modeling (COLM 2025)},
 	author = {Tripathi, Tuhina and Wadhwa, Manya and Durrett, Greg and Niekum, Scott},
 	month = aug,
 	year = {2025},
@@ -557,7 +557,7 @@
 	file = {PDF:C\:\\Users\\USER\\Zotero\\storage\\37ISSJW4\\Norman et al. - 2026 - Reliability without Validity A Systematic, Large-Scale Evaluation of LLM-as-a-Judge Models Across A.pdf:application/pdf},
 }
 
-@misc{zhouLowerResourceHigherScores2026,
+@inproceedings{zhouLowerResourceHigherScores2026,
 	title = {Lower-{Resource}, {Higher} {Scores}: {Language} {Bias} in {LLM} {Evaluators}},
 	shorttitle = {Lower-{Resource}, {Higher} {Scores}},
 	url = {http://arxiv.org/abs/2607.14480},
@@ -565,7 +565,7 @@
 	abstract = {LLM evaluators (trainedreward models andpromptedLLM-AS-A-JUDGE) are now validated via pairwise accuracy. In a multilingual setting, this operates under the premise that high pairwise accuracy implies reliable, language-neutral scoring. We show that this assumption does not hold. We conduct experiments with semantically identical instruction–response pairs across 23 languages, and find that multilingual evaluators assign significantly different scores to different evaluation languages. The bias is statistically significant and consistent across evaluators of different architectures and training paradigms, persists in frontier models, and is strongly correlated with language resource level: lower-resource languages are scored more generously. Meanwhile, these biases areinvisibleto pairwise accuracy: evaluators achieve above 90\% pairwise accuracy, yet have up to 43\% difference in acceptance rate across languages under a global decision threshold, meaning, for instance, that harmful content in lower-resource languages is more likely to pass safety filters. Per-language thresholds would require language identification, which can be defeated by code-switched prompts. We then investigate why lower-resource languages receive higher rather than lower scores, and we find that model uncertainty is linked with the effect: models tend to give higher scores when less confident, both under negative log-likelihood and under token-free uncertainty measures; however, language identity remains a significant predictor after controlling for uncertainty, and the bias cannot be explained away by content difficulty alone.},
 	language = {en},
 	urldate = {2026-11-16},
-	publisher = {arXiv},
+	booktitle = {Conference on Language Modeling (COLM 2026)},
 	author = {Zhou, Ej and Resck, Lucas and Hui, Zheng and Korhonen, Anna},
 	month = aug,
 	year = {2026},
