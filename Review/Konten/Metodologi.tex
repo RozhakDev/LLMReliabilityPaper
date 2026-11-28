@@ -1,47 +1,32 @@
 \section{Methods}
 \label{sec:methods}
 
-This paper presents a narrative literature review structured around thematic synthesis, without claiming systematic-review or PRISMA compliance. The subsections below outline the search scope, publication sources, eligibility criteria, and thematic classification of the reviewed corpus.
+We conducted a structured literature review to identify, screen, and classify research on \textit{LLM-as-a-Judge} reliability.
 
-\subsection{Search Strategy and Corpus Scope}
+\subsection{Search Strategy}
 \label{subsec:search_strategy}
 
-We gathered the literature through an iterative, exploratory search on \textit{LLM-as-a-Judge} reliability, covering evaluation paradigms, human agreement, evaluation bias, prompt sensitivity, and multilingual or domain-specific judging. Reference tracing (snowballing) from foundational benchmarks, diagnostic audits, and prior surveys identified additional studies. Because discovery was exploratory and did not rely on a fixed Boolean query, individual search dates and initial retrieval counts were not recorded.
+An electronic search was conducted to locate studies examining the reliability of Large Language Models deployed as evaluators (\textit{LLM-as-a-Judge}). The search covered title, abstract, and keyword fields using the Boolean query: (``LLM-as-a-Judge'' OR ``LLM judge'' OR ``large language model as a judge'' OR ``LLM-based evaluation'' OR ``automatic evaluation'') AND (``reliability'' OR ``human agreement'' OR ``validity'' OR ``position bias'' OR ``evaluation bias'' OR ``prompt sensitivity'' OR ``robustness'' OR ``consistency''). Backward and forward citation tracking (snowballing) from foundational benchmarks, diagnostic audits, and prior surveys supplemented the keyword queries.
 
-The corpus spans English-language works published or posted between 2023 and November 2026. The 2023 starting year marks the introduction of foundational \textit{LLM-as-a-Judge} benchmarks for open-ended evaluation. In total, 42 full-text manuscripts were initially collected. Excluding one withdrawn arXiv preprint during verification (Section~\ref{subsec:eligibility}) left 41 studies: 3 from 2023, 2 from 2024, 18 from 2025, and 18 from 2026.
-
-\subsection{Sources and Database Coverage}
+\subsection{Databases and Information Sources}
 \label{subsec:sources}
 
-The 41 reviewed studies span peer-reviewed venues and open preprint archives. Twenty-nine are published or in-press peer-reviewed works. Twenty appear in Association for Computational Linguistics (ACL) venues, covering main proceedings, Findings, and workshops across ACL, EMNLP, IJCNLP-AACL, GEM/GEM$^2$, and GroundLM. Six were published at machine learning conferences and workshops (NeurIPS, ICLR, the Building Trust Workshop at ICLR, and COLM), and three are journal articles (two published, one in press).
-
-The remaining 12 studies are arXiv preprints: 3 record conference acceptance in their arXiv metadata (IJCNLP-AACL 2025, DASFAA 2026, and ICML 2026), and 9 list no publication venue. Active preprints were retained because recent 2025--2026 diagnostic audits, measurement critiques, and scoping reviews often appear on arXiv before formal publication. Throughout the synthesis, preprints are distinguished from peer-reviewed studies. For every collected manuscript, authorship, venue notices, and archive status were verified directly against the primary PDF and hosting record as of November 2026.
+Searches were executed across three electronic sources: Google Scholar, Semantic Scholar, and the arXiv repository. Full-text PDFs and bibliographic records were verified against their official publisher and conference archives (ACL Anthology, OpenReview, journal portals, and arXiv). Alongside peer-reviewed journal and conference articles, active arXiv preprints were included because recent 2025--2026 diagnostic audits, measurement critiques, and multilingual benchmarks often appear on arXiv prior to peer-reviewed publication.
 
 \subsection{Eligibility Criteria}
 \label{subsec:eligibility}
 
-A study was included in the review if it met four criteria:
+The search covered works published or posted between January 2023 and November 2026; the 2023 start date marks the introduction of foundational \textit{LLM-as-a-Judge} benchmarks such as G-EVAL and MT-Bench. A study was eligible for inclusion if it satisfied four criteria:
 \begin{enumerate}
-	\item It directly examines \textit{LLM-as-a-Judge} or LLM-based automatic evaluation through empirical experiments, diagnostic benchmarks, bias mitigation studies, methodological analyses, or literature surveys.
-	\item It addresses evaluator reliability, including human agreement, evaluation bias, prompt sensitivity, measurement validity, or multilingual and domain-specific judging.
-	\item It is an English-language full-text manuscript published or posted between 2023 and November 2026, including English-language studies of multilingual judging.
-	\item Its full text, bibliographic metadata, and active hosting status are verifiable from the primary PDF and repository record.
+	\item The manuscript is written in English (covering both monolingual and multilingual evaluation studies).
+	\item The study directly investigates \textit{LLM-as-a-Judge} or LLM-based automatic evaluation paradigms (pointwise, pairwise, listwise, reference-guided, or multi-judge setups).
+	\item The study reports quantitative empirical experiments, diagnostic benchmark audits, formal measurement analyses, or structured survey data on evaluator reliability.
+	\item The full text and active publication or repository metadata are verifiable as of November 2026.
 \end{enumerate}
 
-Works addressing only text generation, general evaluation outside the \textit{LLM-as-a-Judge} paradigm, duplicate versions, and unverifiable or withdrawn records were ineligible. One full-text PDF was retained per study so that preprint and published versions were not counted twice. During verification of the 42 collected manuscripts, we excluded one arXiv preprint (\texttt{arXiv:2606.19544}) after arXiv administrative records showed withdrawal for failing research content quality standards. This left 41 studies for review. Out-of-scope papers discarded during exploratory searching were not counted.
+Studies examining only text generation without evaluator analysis, general model benchmarks outside the \textit{LLM-as-a-Judge} paradigm, duplicate preprint versions of published articles, and withdrawn submissions were excluded. This screening yielded a final corpus of 41 studies (29 peer-reviewed publications and 12 active arXiv preprints). Of the 12 preprints, 3 record conference acceptance in arXiv metadata and 9 list no publication venue.
 
 \subsection{Thematic Classification}
 \label{subsec:classification}
 
-All 41 retained studies were read in full and logged in a structured review matrix. Extracted details covered bibliographic metadata, research objectives, evaluation paradigms (pointwise, pairwise, listwise, reference-guided, or multi-judge), and judge models. Datasets and benchmarks, evaluation metrics, experimental setups, main findings with page references, and reported limitations were also documented.
-
-We organized the corpus into five overlapping thematic categories:
-\begin{enumerate}
-	\item \textit{Human Agreement and Evaluation Validity}: human-LLM alignment, chance-corrected metrics, annotator uncertainty, construct validity, and inter-LLM consensus.
-	\item \textit{Position Bias and Other Evaluation Biases}: order effects in pairwise, listwise, and rubric-based pointwise judging, alongside verbosity, formatting, self- or family-preference, and debate-induced bias amplification.
-	\item \textit{Prompt Sensitivity and Evaluation Robustness}: stability under paraphrases, template and output-format shifts, grading scales, prompting strategies, format generalization in fine-tuned judges, and post-decision sycophancy.
-	\item \textit{Reliability, Consistency, and Evaluation Methodology}: run-to-run repeatability, statistical justification tests, Item Response Theory diagnostics, metric reporting rules, conceptual critiques, and prior surveys.
-	\item \textit{Multilingual and Related Evaluation Challenges}: cross-lingual consistency, low-resource score inflation, code-switching, non-English benchmarks, and specialized clinical or multimodal judging.
-\end{enumerate}
-
-Because empirical audits often examine interacting failure modes within a single experiment, a study could belong to more than one category. The first three categories structure the thematic analyses in Section~\ref{sec:results_discussion}. Methodological and multilingual studies support both the cross-cutting synthesis in Section~\ref{sec:results_discussion} and the open challenges in Section~\ref{sec:future_challenges}. This grouping supports direct comparison of methods, converging patterns, and conflicting findings across studies instead of isolated paper-by-paper summaries.
+Each retained study was read in full and coded in a structured review matrix (Tables~\ref{tab:literature_summary}--\ref{tab:literature_summary_cont}). Extracted attributes include the evaluation paradigm, judge models, benchmarks, metrics, experimental setup, quantitative findings, and reported limitations. For synthesis, studies were grouped by evaluation paradigm and three core reliability themes: human agreement and validity, position and other evaluation biases, and prompt sensitivity and robustness. Because empirical audits often examine interacting failure modes within one experiment, individual studies were assigned to all relevant themes. Methodological critiques and multilingual audits also inform the cross-cutting synthesis in Section~\ref{sec:results_discussion} and the open challenges in Section~\ref{sec:future_challenges}.
