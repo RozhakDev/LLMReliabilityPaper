@@ -3,8 +3,8 @@
 ## 1. Identitas dan Tujuan Proyek
 
 - Direktori `Research/` memuat naskah *preprint* ilmiah berbahasa Inggris (menggunakan template LaTeX `arxiv.sty`) yang diadaptasi dari penelitian Tugas Akhir S1 Informatika Universitas Telkom:
-  - **Judul Bahasa Inggris:** *Reliability Analysis of LLM-as-a-Judge under Prompt and Candidate Position Variations in Indonesian*
-  - **Judul Bahasa Indonesia (Skripsi):** *Analisis Reliabilitas LLM-as-a-Judge pada Variasi Prompt dan Posisi Kandidat dalam Bahasa Indonesia*
+  - **Judul Bahasa Inggris:** *Reliability Analysis of LLM-as-a-Judge under Prompt and Answer Position Variations in Indonesian*
+  - **Judul Bahasa Indonesia (Skripsi):** *Analisis Reliabilitas LLM-as-a-Judge pada Variasi Prompt dan Posisi Jawaban dalam Bahasa Indonesia*
 - Peran agen adalah membantu penulisan naskah ilmiah, penyusunan tabel/grafik publikasi, pengelolaan sitasi LaTeX/BibTeX, penyuntingan gaya bahasa akademik, serta verifikasi konsistensi terhadap bukti eksperimen tanpa menggantikan tanggung jawab akademik penulis.
 - Selalu periksa struktur berkas di `Research/` dan konteks penelitian sebelum mengedit. Jangan mengasumsikan isi berkas, hasil eksperimen, atau perintah kompilasi yang belum diperiksa.
 
@@ -15,7 +15,7 @@
 - **Komunikasi dengan Pengguna:** Gunakan **Bahasa Indonesia** untuk seluruh diskusi, penjelasan analisis, rencana kerja, dan laporan kemajuan.
 - **Teks Naskah (`Research/`):** Gunakan **Bahasa Inggris akademik (US English)** yang lugas, presisi, dan sesuai konvensi publikasi ML/NLP internasional (NeurIPS/ACL/EMNLP/arXiv).
 - **Teks *Prompt* dan Data Bahasa Indonesia di dalam Naskah:** Pertahankan teks *prompt* evaluasi (P1, P2, P3) serta kutipan sampel dataset `IndoPref` dalam **Bahasa Indonesia** aslinya agar kesetiaan eksperimen terjaga, disertai terjemahan ringkas (*English gloss*) atau penjelasan fungsional dalam Bahasa Inggris bila diperlukan bagi pembaca internasional.
-- Pertahankan nama model (`Qwen/Qwen3-32B`), nama dataset (`IndoPref`, `davidanugraha/IndoPref`), parameter teknis (`do_sample=False`, `int8`, `Float16`), dan kunci sitasi sesuai bentuk aslinya.
+- Pertahankan nama model (`Qwen/Qwen3-32B`), nama dataset (`IndoPref`, `davidanugraha/IndoPref`), parameter teknis (`do_sample=False`, `torch.bfloat16`, `enable_thinking=False`), dan kunci sitasi sesuai bentuk aslinya.
 
 ---
 
@@ -59,7 +59,7 @@ Naskah di `Research/` wajib mengadopsi prinsip penulisan ilmiah yang padat, jern
    - Gunakan paket `booktabs` (`\toprule`, `\midrule`, `\bottomrule`, `\cmidrule`) **tanpa garis vertikal** (seperti Table 1–4 pada `1706.03762v7.pdf`).
    - Setiap *caption* tabel dan gambar harus cukup jelas menjelaskan konteks metrik, satuan, atau konfigurasi sehingga pembaca memahami isi tabel/gambar tanpa harus menebak-nebak dari teks utama.
 6. **Transparansi Variasi dan Keterbatasan (*Transparent Variations & Limitations*):**
-   - Laporkan perbandingan antar-kondisi (urutan A–B vs. B–A dan *prompt* P1 vs. P2 vs. P3) beserta proporsi keluaran gagal (*invalid rate*) dan batasan eksperimen (satu model *open-weight* 32B dengan kuantisasi `int8`, keluaran biner tanpa *Chain-of-Thought*) secara objektif.
+   - Laporkan perbandingan antar-kondisi (urutan A–B vs. B–A dan *prompt* P1 vs. P2 vs. P3) beserta proporsi keluaran gagal (*invalid rate*) dan batasan eksperimen (satu model *open-weight* 32B dengan presisi `torch.bfloat16` tanpa kuantisasi, keluaran biner tanpa *Chain-of-Thought*) secara objektif.
 
 ---
 
@@ -76,7 +76,7 @@ Berbeda dengan laporan skripsi yang memisahkan subbab administratif (seperti Rum
 - `Referensi/referensi.bib` — Basis data pustaka BibTeX.
 
 ### Struktur Bagian Naskah (`Konten/`)
-Saat menyusun isi naskah (menggantikan berkas *placeholder* contoh template `Hierarki_Format.tex` dan `Contoh_Elemen.tex`), gunakan struktur 6 bagian berikut:
+Susunan berkas pada direktori `Konten/` mengikuti struktur 6 bab artikel penelitian empiris beserta *Abstract* dan bagian penutup:
 
 1. **`Konten/Abstrak.tex` (`Abstract` & `\keywords`)**
    - Satu paragraf padat (150–200 kata) yang merangkum: (a) konteks & masalah reliabilitas *LLM-as-a-Judge* pada Bahasa Indonesia, (b) desain evaluasi faktorial $2 \times 3$ pada `Qwen/Qwen3-32B` menggunakan 519 sampel unik `IndoPref` (3.114 inferensi), (c) temuan kuantitatif utama untuk *human agreement*, *position bias*, dan *prompt sensitivity*, serta (d) implikasi utama.
@@ -85,20 +85,19 @@ Saat menyusun isi naskah (menggantikan berkas *placeholder* contoh template `Hie
    - Paragraf 2: Masalah ketidakstabilan penilai (*position bias* saat urutan kandidat ditukar, *prompt sensitivity* saat instruksi diparafrase secara setara semantik, dan *kappa deflation* pada metrik kecocokan mentah).
    - Paragraf 3: Celah penelitian pada Bahasa Indonesia (minimnya kajian reliabilitas *LLM-as-a-Judge* non-Inggris; evaluasi awal pada `IndoPref` baru menguji akurasi satu arah tanpa mengisolasi *position bias* dan *prompt sensitivity*).
    - Paragraf 4: Ringkasan pendekatan (*one-factor-at-a-time* pada `Qwen/Qwen3-32B` lintas 2 urutan posisi $\times$ 3 formulasi *prompt* pada 519 sampel `IndoPref`) diikuti rincian **3 kontribusi utama** yang menjawab RQ1–RQ3.
-3. **`Konten/Tinjauan_Pustaka.tex` (`\section{Background and Related Work}`, `\label{sec:related_work}`)**
-   - Sintesis tematik yang padat (bukan tabel *longtable* 6 halaman seperti di skripsi), terbagi atas: *Position Bias in Pairwise LLM Judges*, *Prompt Sensitivity and Agreement Metrics*, dan *Multilingual and Indonesian LLM Evaluation*.
+3. **`Konten/Penelitian_Terkait.tex` (`\section{Related Work}`, `\label{sec:related_work}`)**
+   - Sintesis tematik ringkas (bukan tabel *longtable* panjang seperti di skripsi) yang membahas kesesuaian dengan penilaian manusia, *position bias*, *prompt sensitivity*, serta evaluasi LLM multibahasa dan Bahasa Indonesia.
    - Dapat dilengkapi 1 tabel perbandingan ringkas bergaya `booktabs` yang memosisikan penelitian ini terhadap studi kunci terdahulu.
-4. **`Konten/Metodologi.tex` (`\section{Experimental Setup}` atau `\section{Methodology}`, `\label{sec:methodology}`)**
-   - `\subsection{Task Formulation and Reliability Metrics}`: Formulasi matematis *pairwise judgment* serta Persamaan (1)–(8) untuk *Accuracy*, Cohen's $\kappa$, *Position Consistency*, *Preference Flip Rate*, *First-Position Preference Rate*, *Prompt Consistency*, *Prompt Flip Rate*, dan uji $\chi^2$ McNemar dengan koreksi kontinuitas.
-   - `\subsection{Dataset and Candidate Swapping Protocol}`: Prapemrosesan dan deduplikasi deterministik `IndoPref` (519 sampel unik lintas 10 domain) beserta skema pertukaran slot A–B dan B–A.
-   - `\subsection{Semantically Equivalent Prompt Formulations}`: Rincian *system prompt* dan 3 variasi *user prompt* Bahasa Indonesia (P1 *Holistic Baseline*, P2 *Multi-Criteria Rubric*, P3 *Explicit Bias Mitigation*).
-   - `\subsection{Model Configuration and Inference Pipeline}`: Konfigurasi `Qwen/Qwen3-32B` (*non-thinking mode*, kuantisasi 8-bit `int8`, `Float16`, *greedy decoding* `do_sample=False`, maksimum 10 token baru, ekstraksi *word-boundary regex*, dan pemisahan *invalid rate*).
-5. **`Konten/Hasil_dan_Pembahasan.tex` (`\section{Results and Analysis}`, `\label{sec:results}`)**
-   - `\subsection{Agreement with Human Preference}` (menjawab RQ1: *Accuracy* & Cohen's $\kappa$ keseluruhan dan per domain beserta 95% CI).
-   - `\subsection{Sensitivity to Candidate Position}` (menjawab RQ2 / Hipotesis 1: *Position Consistency*, *Preference Flip Rate*, *First-Position Preference Rate*, dan hasil uji McNemar).
-   - `\subsection{Sensitivity to Prompt Formulation}` (menjawab RQ3 / Hipotesis 2: *Prompt Consistency* 3-arah dan *Prompt Flip Rate* berpasangan P1–P2, P1–P3, P2–P3).
-   - `\subsection{Discussion and Limitations}`: Analisis temuan terhadap literatur serta keterbatasan ruang lingkup penelitian.
-6. **`Konten/Kesimpulan.tex` (`\section{Conclusion}`, `\label{sec:conclusion}`) & `Konten/Ucapan_Terima_Kasih.tex` (`\section*{Acknowledgments}`)**
+4. **`Konten/Metodologi.tex` (`\section{Methodology}`, `\label{sec:methodology}`)**
+   - Menjelaskan formulasi tugas, desain eksperimen, prapemrosesan 519 sampel unik `IndoPref` (10 domain) beserta protokol pertukaran urutan A–B dan B–A, serta 3 formulasi *prompt* Bahasa Indonesia yang setara secara semantik (P1–P3).
+   - Merinci konfigurasi inferensi `Qwen/Qwen3-32B` (`torch.bfloat16` tanpa kuantisasi, `do_sample=False`, *non-thinking mode*, ekstraksi regex, dan pencatatan *invalid rate*), definisi metrik evaluasi, serta uji $\chi^2$ McNemar.
+5. **`Konten/Hasil.tex` (`\section{Results}`, `\label{sec:results}`)**
+   - Melaporkan hasil kuantitatif RQ1 berupa *Accuracy* dan Cohen's $\kappa$ beserta 95% CI terhadap preferensi manusia.
+   - Melaporkan hasil RQ2 (H1) berupa *Position Consistency*, *Preference Flip Rate*, *First-Position Preference Rate*, dan uji McNemar.
+   - Melaporkan hasil RQ3 (H2) berupa *Prompt Consistency* 3-arah serta *Prompt Flip Rate* berpasangan (P1–P2, P1–P3, P2–P3).
+6. **`Konten/Pembahasan.tex` (`\section{Discussion}`, `\label{sec:discussion}`)**
+   - Membahas keterkaitan antarhasil eksperimen, perbandingan dengan penelitian terdahulu, implikasi praktis untuk evaluasi LLM berbahasa Indonesia, serta keterbatasan dan ancaman validitas.
+7. **`Konten/Kesimpulan.tex` (`\section{Conclusion}`, `\label{sec:conclusion}`) dan `Konten/Ucapan_Terima_Kasih.tex` (`Acknowledgments`, `Author Contributions`, `Conflict of Interests`)**
    - Ringkasan padat jawaban atas ketiga pertanyaan penelitian dan arah pengembangan selanjutnya.
 
 ---

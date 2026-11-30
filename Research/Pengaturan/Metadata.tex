@@ -1,53 +1,44 @@
 % Identitas dokumen dan data kepenulisan
-\title{A Template for the arXiv Style}
+\title{Reliability Analysis of LLM-as-a-Judge under Prompt and Answer Position Variations in Indonesian}
 
 % Pilihan format blok kepenulisan:
 % \uniqueAffiliationtrue  : Format standar (afiliasi tertera di bawah nama masing-masing)
-% \uniqueAffiliationfalse : Format multi-afiliasi dengan penomoran indeks (authblk)
+% \uniqueAffiliationfalse : Format terpusat ringkas (authblk)
 \newif\ifuniqueAffiliation
-\uniqueAffiliationtrue
+\uniqueAffiliationfalse
 
 \ifuniqueAffiliation
     \author{
-        \href{https://orcid.org/0000-0000-0000-0000}{%
-            \includegraphics[scale=0.06]{orcid.pdf}\hspace{1mm}David S.~Hippocampus%
-        }\thanks{Use footnote for providing further information about author (webpage, alternative address)---not for acknowledging funding agencies.} \\
-        Department of Computer Science\\
-        Cranberry-Lemon University\\
-        Pittsburgh, PA 15213 \\
-        \texttt{hippo@cs.cranberry-lemon.edu} \\
+        Rozhak\thanks{Corresponding author: \texttt{rozhak@student.telkomuniversity.ac.id}} \\
+        Telkom University \\
+        \texttt{rozhak@student.telkomuniversity.ac.id} \\
         \And
-        \href{https://orcid.org/0000-0000-0000-0000}{%
-            \includegraphics[scale=0.06]{orcid.pdf}\hspace{1mm}Elias D.~Striatum%
-        } \\
-        Department of Electrical Engineering\\
-        Mount-Sheikh University\\
-        Santa Narimana, Levand \\
-        \texttt{stariate@ee.mount-sheikh.edu} \\
+        Andi Prademon Yunus \\
+        Telkom University \\
+        \texttt{andiay@telkomuniversity.ac.id} \\
+        \And
+        Nisrina Hanifa Setiono \\
+        Telkom University \\
+        \texttt{nisrinahanifas@telkomuniversity.ac.id} \\
     }
 \else
     \usepackage{authblk}
     \renewcommand\Authfont{\bfseries}
-    \setlength{\affilsep}{0em}
-    \newbox{\orcid}\sbox{\orcid}{\includegraphics[scale=0.06]{orcid.pdf}} 
+    \setlength{\affilsep}{0.2em}
 
-    \author[1]{%
-        \href{https://orcid.org/0000-0000-0000-0000}{\usebox{\orcid}\hspace{1mm}David S.~Hippocampus\thanks{\texttt{hippo@cs.cranberry-lemon.edu}}}%
-    }
-    \author[1,2]{%
-        \href{https://orcid.org/0000-0000-0000-0000}{\usebox{\orcid}\hspace{1mm}Elias D.~Striatum\thanks{\texttt{stariate@ee.mount-sheikh.edu}}}%
-    }
-    \affil[1]{Department of Computer Science, Cranberry-Lemon University, Pittsburgh, PA 15213}
-    \affil[2]{Department of Electrical Engineering, Mount-Sheikh University, Santa Narimana, Levand}
+    \author{Rozhak\thanks{Corresponding author: \texttt{rozhak@student.telkomuniversity.ac.id}}}
+    \author{Andi Prademon Yunus\thanks{\texttt{andiay@telkomuniversity.ac.id}}}
+    \author{Nisrina Hanifa Setiono\thanks{\texttt{nisrinahanifas@telkomuniversity.ac.id}}}
+    \affil{Telkom University}
 \fi
 
 % Header halaman
-\renewcommand{\shorttitle}{arXiv Preprint Template}
+\renewcommand{\shorttitle}{Reliability Analysis of Indonesian LLM-as-a-Judge}
 
 % Metadata berkas PDF
 \hypersetup{
-    pdftitle={A Template for the arXiv Style},
-    pdfsubject={cs.AI, cs.LG},
-    pdfauthor={David S. Hippocampus, Elias D. Striatum},
-    pdfkeywords={First keyword, Second keyword, More},
+    pdftitle={Reliability Analysis of LLM-as-a-Judge under Prompt and Answer Position Variations in Indonesian},
+    pdfsubject={cs.CL, cs.AI},
+    pdfauthor={Rozhak, Andi Prademon Yunus, Nisrina Hanifa Setiono},
+    pdfkeywords={LLM-as-a-Judge, Indonesian NLP, Position Bias, Prompt Sensitivity, Human Agreement},
 }
