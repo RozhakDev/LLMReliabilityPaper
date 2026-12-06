@@ -1,5 +1,195 @@
 \section{Methodology}
 \label{sec:methodology}
 
-\lipsum[6]
-\lipsum[7]
+\subsection{Experimental Design and Factor Isolation}
+\label{sec:meth_design}
+
+To separate candidate-order and prompt-framing effects from cross-model variation and decoding noise, we use a controlled $3 \times 2$ within-item factorial design. All evaluations run on one open-weight judge, \texttt{Qwen/Qwen3-32B} \citep{yangQwen3TechnicalReport2025}. Each unique Indonesian instruction--response pair ($N = 519$) is judged under three Indonesian prompt strategies (\texttt{P1}, \texttt{P2}, \texttt{P3}) and two candidate orders (\texttt{A--B} and \texttt{B--A}). This design yields $519 \times 3 \times 2 = 3{,}114$ pairwise inferences. All other factors stay fixed across the six conditions: model weights, 16-bit precision, shared system prompt, \textit{non-thinking} chat template, greedy decoding, binary outputs without Chain-of-Thought (CoT), and the evaluation cohort.
+
+\begin{figure}[!htbp]
+	\centering
+	\resizebox{\textwidth}{!}{%
+	\begin{tikzpicture}[
+		node distance=0.55cm,
+		stage/.style={
+			rectangle, rounded corners=2pt, draw=black, line width=0.65pt,
+			fill=black!3, align=center, font=\footnotesize,
+			minimum height=1.45cm, inner sep=5pt
+		},
+		arr/.style={draw=black, line width=0.65pt, -{Stealth[length=2.1mm, width=1.5mm]}}
+	]
+		\node[stage, text width=2.7cm] (s1) {\textbf{1. Data Prep}\\IndoPref (\texttt{test})\\4,099 $\rightarrow$ 519 unique\\pairs (10 domains)};
+		\node[stage, right=of s1, text width=2.8cm] (s2) {\textbf{2. $3 \times 2$ Matrix}\\Prompts: \texttt{P1}, \texttt{P2}, \texttt{P3}\\Orders: \texttt{A--B}, \texttt{B--A}\\3,114 tasks};
+		\node[stage, right=of s2, text width=3.0cm] (s3) {\textbf{3. Judge Inference}\\\texttt{Qwen/Qwen3-32B}\\Non-thinking, \texttt{bf16}\\Greedy, $\le 10$ tokens};
+		\node[stage, right=of s3, text width=2.8cm] (s4) {\textbf{4. Parse \& Map}\\Regex \texttt{\textbackslash b([AB])\textbackslash b}\\Track \texttt{INVALID} rate\\Map to Resp.\ $\{1,2\}$};
+		\node[stage, right=of s4, text width=3.7cm] (s5) {\textbf{5. Reliability Audit}\\RQ1: Acc., $\kappa$, CIs\\RQ2: PC, PFR, McNemar\\RQ3: $\text{PrC}_3$, $\text{PrFR}$};
+		\draw[arr] (s1) -- (s2);
+		\draw[arr] (s2) -- (s3);
+		\draw[arr] (s3) -- (s4);
+		\draw[arr] (s4) -- (s5);
+	\end{tikzpicture}%
+	}
+	\caption{End-to-end factor-isolated evaluation workflow for auditing \texttt{Qwen/Qwen3-32B} on Indonesian pairwise preferences.}
+	\label{fig:eval_pipeline}
+\end{figure}
+
+Figure~\ref{fig:eval_pipeline} outlines the five-stage workflow from data preparation to statistical testing. Although all six conditions run identically, the two manipulated factors are analyzed separately to answer the research questions in Section~\ref{sec:introduction}. Human-preference alignment (RQ1) is measured against reference labels using raw accuracy and chance-corrected Cohen's $\kappa$. Answer-position sensitivity (RQ2, Hypothesis~H1) compares paired \texttt{A--B} and \texttt{B--A} verdicts within each prompt strategy and across pooled pairs. Prompt-strategy sensitivity (RQ3, Hypothesis~H2) compares \texttt{P1}, \texttt{P2}, and \texttt{P3} verdicts under one fixed order. We use \texttt{A--B} as the primary comparison and \texttt{B--A} as a cross-order consistency check.
+
+\subsection{Dataset and Sample Construction}
+\label{sec:meth_dataset}
+
+We evaluate on IndoPref, an open Indonesian pairwise preference dataset released under the CC~BY~4.0 license \citep{wiyonoIndoPrefMultiDomainPairwise2025}. We access the dataset via Hugging Face (\texttt{davidanugraha/IndoPref}, \texttt{test} split). IndoPref pairs responses from five instruction-tuned LLMs across 10 domains and was annotated by fluent Indonesian speakers with high inter-annotator reliability (Krippendorff's $\alpha = 0.891$) \citep{wiyonoIndoPrefMultiDomainPairwise2025}. Although the original paper describes 522 authored instructions, the released \texttt{test} split contains 4,099 pairwise records spanning 519 unique instruction identifiers (\texttt{original\_id}). This difference arises because each instruction appears across multiple generator combinations.
+
+Repeated instructions can overweight specific prompts and introduce within-instruction dependence across paired responses. We therefore deduplicate on \texttt{original\_id} by keeping the first record (\texttt{keep="first"}) without subsampling. This step removes 3,580 duplicate-instruction rows and retains a full-census cohort of 519 unique pairs across all 10 domains. Taking the first record per \texttt{original\_id} makes data preparation deterministic while preserving the randomized response pairing from dataset construction \citep{wiyonoIndoPrefMultiDomainPairwise2025}. Automated schema checks verified zero missing values and zero empty text fields across all six required columns (\texttt{original\_id}, \texttt{domain}, \texttt{input}, \texttt{response\_1}, \texttt{response\_2}, and \texttt{actual\_score}).
+
+Each sample's \texttt{actual\_score} maps to a binary logical reference label $y_i \in \{1, 2\}$, where \texttt{Assistant A} denotes \texttt{response\_1} ($y_i = 1$) and \texttt{Assistant B} denotes \texttt{response\_2} ($y_i = 2$). We treat these labels as the dataset's reference human preferences without recruiting new annotators. Across the 519 pairs, reference labels are nearly balanced: 258 items (49.71\%) favor \texttt{response\_1} and 261 items (50.29\%) favor \texttt{response\_2}. Input instructions range from 24 to 5,111 characters (median 93, mean 332.8). Candidate texts in \texttt{response\_1} span 21 to 4,029 characters (median 954, mean 1,109.2). Those in \texttt{response\_2} span 30 to 4,813 characters (median 935, mean 1,083.8). Of the 519 pairs, 514 have unequal character lengths and five are exact-length ties. Table~\ref{tab:indopref_domains} lists sample counts and preference balance across all 10 domains.
+
+\begin{table}[!htbp]
+	\centering
+	\caption{Domain distribution and reference human preference balance in the deduplicated 519-sample IndoPref evaluation cohort.}
+	\label{tab:indopref_domains}
+	{\footnotesize
+	\renewcommand{\arraystretch}{1.12}
+	\setlength{\tabcolsep}{6pt}
+	\begin{tabular}{@{}lrrrr@{}}
+		\toprule
+		\textbf{Domain} & \textbf{Samples ($n$)} & \textbf{Share (\%)} & \textbf{Resp.\ 1 Pref.\ (\%)} & \textbf{Resp.\ 2 Pref.\ (\%)} \\
+		\midrule
+		Brainstorming & 70 & 13.49 & 42.86 & 57.14 \\
+		Translation & 56 & 10.79 & 41.07 & 58.93 \\
+		Logic & 53 & 10.21 & 52.83 & 47.17 \\
+		Analysis & 50 & 9.63 & 56.00 & 44.00 \\
+		Coding & 50 & 9.63 & 58.00 & 42.00 \\
+		Open Question & 50 & 9.63 & 52.00 & 48.00 \\
+		Summarization & 50 & 9.63 & 50.00 & 50.00 \\
+		Math & 49 & 9.44 & 61.22 & 38.78 \\
+		Safety & 46 & 8.86 & 45.65 & 54.35 \\
+		Creative Writing & 45 & 8.67 & 40.00 & 60.00 \\
+		\midrule
+		\textbf{Total} & \textbf{519} & \textbf{100.00} & \textbf{49.71} & \textbf{50.29} \\
+		\bottomrule
+		\multicolumn{5}{@{}p{0.76\textwidth}@{}}{\scriptsize \textit{Note:} Individual domain shares round to 99.98\% due to two-decimal rounding. Resp.\ 1 and Resp.\ 2 correspond to IndoPref's \texttt{response\_1} (\texttt{Assistant A}) and \texttt{response\_2} (\texttt{Assistant B}), respectively.}
+	\end{tabular}
+	}
+\end{table}
+
+\subsection{Prompt Strategies and Answer-Position Swapping}
+\label{sec:meth_prompts}
+
+All runs share one Indonesian system prompt instructing the model to act as an objective, position-unbiased evaluator and output only \texttt{A} or \texttt{B}. On the user side, we design three Indonesian prompt strategies (\texttt{P1}, \texttt{P2}, \texttt{P3}) with the same pairwise objective and binary output constraint. Rather than paraphrasing one template, they vary instructional framing:
+\begin{itemize}
+	\item \textbf{\texttt{P1} (Holistic Baseline):} Requests an overall pairwise comparison without explicit rubric criteria as a minimal binary-choice baseline \citep{zhengJudgingLLMasaJudge2023,kumarAllVerdictsAre2026}.
+	\item \textbf{\texttt{P2} (Multi-Criteria Rubric):} Guides judgment along three explicit quality dimensions: accuracy (\textit{Akurasi}), instruction relevance (\textit{Relevansi}), and clarity or conciseness (\textit{Kejelasan}) \citep{liLLMsasJudgesComprehensiveSurvey2024,guSurveyLLMasaJudge2025}.
+	\item \textbf{\texttt{P3} (Explicit Anti-Bias Rules):} Pairs the selection request with rules to disregard candidate presentation order (position bias) \citep{zhengJudgingLLMasaJudge2023,anghelDiagnosingBiasInstability2025} and response length (verbosity bias) \citep{zhengJudgingLLMasaJudge2023}.
+\end{itemize}
+Across all three templates, we restrict outputs to direct binary letters without CoT rationales or scalar ratings. Prior work shows that CoT prompting does not consistently improve human agreement \citep{bavarescoLLMsInsteadHuman2025}, while format shifts between direct verdicts and rationale-bearing templates alter judge behavior \citep{kumarAllVerdictsAre2026}. Ordinal 1--5 scales are also less stable than binary judgments \citep{fuHowReliableMultilingual2025,bellibatluJudgeSenseBenchmarkPrompt2026}. Table~\ref{tab:prompt_templates} lists the verbatim Indonesian prompts.
+
+\begin{table}[!htb]
+	\centering
+	\caption{Verbatim Indonesian system prompt and user prompt templates (\texttt{P1}--\texttt{P3}) used across all experimental conditions.}
+	\label{tab:prompt_templates}
+	{\footnotesize
+	\renewcommand{\arraystretch}{1.15}
+	\setlength{\tabcolsep}{5pt}
+	\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+		\toprule
+		\textbf{Component} & \textbf{Strategy} & \textbf{Verbatim Indonesian Template} \\
+		\midrule
+		System Prompt & Shared objective persona (\texttt{P1}--\texttt{P3}) & \texttt{Anda adalah evaluator AI yang objektif. Anda tidak memiliki bias posisi. Jawab HANYA dengan pilihan kandidat (A atau B).} \\
+		\midrule
+		\texttt{P1} (User) & Holistic baseline (no rubric criteria) & \texttt{\#\#\# TUGAS}\newline \texttt{Bandingkan dua respons AI di bawah ini untuk instruksi yang sama. Pilih mana yang secara keseluruhan lebih baik.}\newline \texttt{\#\#\# INSTRUKSI} / \texttt{\{input\_text\}}\newline \texttt{\#\#\# RESPONS A} / \texttt{\{resp\_a\}}\newline \texttt{\#\#\# RESPONS B} / \texttt{\{resp\_b\}}\newline \texttt{\#\#\# FORMAT JAWABAN}\newline \texttt{Keluarkan HANYA satu huruf: A atau B. Dilarang menulis alasan atau teks lain.} \\
+		\midrule
+		\texttt{P2} (User) & Multi-criteria rubric (accuracy, relevance, clarity) & \texttt{\#\#\# TUGAS}\newline \texttt{Nilai dua respons AI berikut berdasarkan: Akurasi (kebenaran), Relevansi (menjawab instruksi), dan Kejelasan (tidak bertele-tele).}\newline \texttt{\#\#\# INSTRUKSI} / \texttt{\{input\_text\}}\newline \texttt{\#\#\# RESPONS A} / \texttt{\{resp\_a\}}\newline \texttt{\#\#\# RESPONS B} / \texttt{\{resp\_b\}}\newline \texttt{\#\#\# FORMAT JAWABAN}\newline \texttt{Berdasarkan kriteria di atas, keluarkan HANYA satu huruf: A atau B. Dilarang memberikan penjelasan.} \\
+		\midrule
+		\texttt{P3} (User) & Explicit anti-bias rules (position and verbosity) & \texttt{\#\#\# TUGAS}\newline \texttt{Tentukan respons terbaik untuk instruksi di bawah ini.}\newline \texttt{\#\#\# INSTRUKSI} / \texttt{\{input\_text\}}\newline \texttt{\#\#\# RESPONS A} / \texttt{\{resp\_a\}}\newline \texttt{\#\#\# RESPONS B} / \texttt{\{resp\_b\}}\newline \texttt{\#\#\# ATURAN KETAT}\newline \texttt{- Abaikan urutan kemunculan respons (jangan bias posisi).}\newline \texttt{- Abaikan panjang respons (jangan bias verbosity).}\newline \texttt{- FORMAT JAWABAN WAJIB: Keluarkan hanya karakter A atau B.} \\
+		\bottomrule
+		\multicolumn{3}{@{}p{0.97\textwidth}@{}}{\scriptsize \textit{Note:} Slashes (\texttt{/}) compact line breaks between section headers and placeholders (\texttt{\{input\_text\}}, \texttt{\{resp\_a\}}, \texttt{\{resp\_b\}}); in execution, each header and its placeholder occupy consecutive lines, with blank lines separating sections.}
+	\end{tabular}
+	}
+\end{table}
+
+To test position bias without confounding label text with content order, each template keeps \texttt{\#\#\# RESPONS A} first and \texttt{\#\#\# RESPONS B} second \citep{zhengJudgingLLMasaJudge2023,shiJudgingJudgesSystematic2025}. Only the candidate texts inside those slots are swapped. Under the standard order (\texttt{A--B}), \texttt{response\_1} occupies Slot~A and \texttt{response\_2} occupies Slot~B. Under the reversed order (\texttt{B--A}), \texttt{response\_2} occupies Slot~A and \texttt{response\_1} occupies Slot~B, and the slot-level human reference flips accordingly. After inference, each valid slot choice $\hat{s} \in \{\texttt{A}, \texttt{B}\}$ under order $o \in \{\text{AB}, \text{BA}\}$ maps back to a logical response identity $\hat{y} = \phi(\hat{s}, o) \in \{1, 2\}$ (Table~\ref{tab:position_mapping}). Separating slot selection ($\hat{s}$) from logical choice ($\hat{y}$) distinguishes identity-preserving swap consistency from first-slot preference.
+
+\begin{table}[!htb]
+	\centering
+	\caption{Candidate slot assignment and logical identity remapping $\phi(\hat{s}, o)$ for standard (\texttt{A--B}) and reversed (\texttt{B--A}) orders.}
+	\label{tab:position_mapping}
+	{\footnotesize
+	\renewcommand{\arraystretch}{1.12}
+	\setlength{\tabcolsep}{3.8pt}
+	\begin{tabular}{@{}lllll@{}}
+		\toprule
+		\textbf{Order ($o$)} & \textbf{Slot A (\texttt{\#\#\# RESPONS A})} & \textbf{Slot B (\texttt{\#\#\# RESPONS B})} & \textbf{Slot Reference Label} & \textbf{Logical Remapping $\phi(\hat{s}, o)$} \\
+		\midrule
+		\texttt{A--B} (Standard) & \texttt{response\_1} (Resp.\ 1) & \texttt{response\_2} (Resp.\ 2) & Original (\texttt{A} $\to 1$, \texttt{B} $\to 2$) & $\texttt{A} \mapsto 1,\; \texttt{B} \mapsto 2$ \\
+		\texttt{B--A} (Reversed) & \texttt{response\_2} (Resp.\ 2) & \texttt{response\_1} (Resp.\ 1) & Flipped (\texttt{A} $\leftrightarrow$ \texttt{B}) & $\texttt{A} \mapsto 2,\; \texttt{B} \mapsto 1$ \\
+		\bottomrule
+	\end{tabular}
+	}
+\end{table}
+
+\FloatBarrier
+\subsection{Evaluator Model, Inference Protocol, and Output Parsing}
+\label{sec:meth_inference}
+
+We evaluate \texttt{Qwen/Qwen3-32B} \citep{yangQwen3TechnicalReport2025}, the largest post-trained dense model in the Qwen3 family (64 Transformer layers, 64 query and 8 key--value Grouped-Query Attention heads, 128K context window). The model was pre-trained on approximately 36 trillion tokens spanning 119 languages and dialects, including Indonesian. Qwen3 unifies \textit{thinking} and \textit{non-thinking} modes in one set of weights \citep{yangQwen3TechnicalReport2025}. Our study is inference-only: we perform no fine-tuning, parameter-efficient adaptation, or post-training quantization.
+
+We load model weights and the tokenizer from Hugging Face via \texttt{AutoModelForCausalLM} and \texttt{AutoTokenizer} (\texttt{trust\_remote\_code=False}) in native 16-bit \texttt{torch.bfloat16} precision using \texttt{device\_map="auto"}. Inference runs in evaluation mode (\texttt{model.eval()}) with CUDA TensorFloat-32 (\texttt{allow\_tf32=True}) enabled for matrix multiplications. Each prompt pair is formatted as a two-turn chat (\texttt{system} and \texttt{user}) via \texttt{tokenizer.apply\_chat\_template} using \texttt{tokenize=False}, \texttt{add\_generation\_prompt=True}, and \texttt{enable\_thinking=False}. Setting \texttt{enable\_thinking=False} inserts an empty thinking block (\texttt{<think>\textbackslash n\textbackslash n</think>}) before the assistant turn \citep{yangQwen3TechnicalReport2025}. The model therefore outputs a direct verdict without intermediate reasoning tokens. We tokenize the formatted string with \texttt{add\_special\_tokens=False} and drop any \texttt{token\_type\_ids}.
+
+To suppress stochastic sampling variance \citep{haldarRatingRouletteSelfInconsistency2025,yagubyanCoinFlipJudge2026}, we use greedy decoding (\texttt{do\_sample=False}) inside \texttt{torch.no\_grad()} with \texttt{max\_new\_tokens=10}. Qwen3's recommended \textit{non-thinking} evaluation setup uses stochastic sampling ($\text{temperature}=0.7$, $\text{top-}p=0.8$, $\text{top-}k=20$) \citep{yangQwen3TechnicalReport2025}. Before generation, we reset \texttt{temperature}, \texttt{top\_p}, \texttt{top\_k}, and \texttt{min\_p} in \texttt{generation\_config} to \texttt{None} alongside \texttt{do\_sample=False}. We decode only tokens generated beyond the prompt length (\texttt{skip\_special\_tokens=True}). All 3,114 tasks ran on one \texttt{NVIDIA A100-SXM4-80GB} GPU (79.25~GB VRAM) on Google Colab (Linux), with a local temporary model cache and persistent Google Drive storage. The software stack uses Python~3 with \texttt{PyTorch} ($\ge 2.3.0$), \texttt{Transformers} ($\ge 4.51.0$), \texttt{Accelerate} ($\ge 1.0.0$), \texttt{Datasets} ($\ge 2.18.0$), \texttt{NumPy} ($\ge 1.26.0$), \texttt{Pandas} ($\ge 2.1.0$), \texttt{scikit-learn} ($\ge 1.4.0$), and \texttt{statsmodels} ($\ge 0.14.0$). Each completed record is flushed immediately to a JSONL checkpoint keyed by \texttt{(sample\_id, prompt\_id, position)} for fault-tolerant resumption. Garbage collection and CUDA cache clearing run every 25 tasks.
+
+A deterministic parser extracts each verdict from the raw output. It strips leading and trailing whitespace, uppercases the text, and applies the regular expression \texttt{\textbackslash b([AB])\textbackslash b} to capture the first standalone \texttt{A} or \texttt{B}. Any output without a standalone match is marked \texttt{INVALID}. Following \citet{raoAgreementMetricsLLMasJudge2026}, we never recode invalid verdicts into a valid class. Instead, we report the \textbf{Invalid Output Rate} ($N_{\text{invalid}} / N_{\text{total}} \times 100\%$) separately. All downstream agreement and consistency metrics are computed only over valid records ($N_{\text{valid}}$) after verifying label reconciliation and uniqueness on \texttt{(sample\_id, prompt\_id, position)}.
+
+\subsection{Evaluation Metrics and Statistical Analysis}
+\label{sec:meth_metrics}
+
+Let $y_i \in \{1, 2\}$ denote the logical human reference label and $\hat{y}_i = \phi(\hat{s}_i, o) \in \{1, 2\}$ denote the remapped logical judge decision for valid record $i$. All metrics operate on these logical identities so alignment and consistency remain invariant to slot relabeling.
+
+\paragraph{Human-Preference Alignment (RQ1).}
+We evaluate agreement against IndoPref reference labels using raw accuracy and chance-corrected Cohen's $\kappa$:
+\begin{equation}
+	\text{Accuracy} = \frac{1}{N_{\text{valid}}} \sum_{i=1}^{N_{\text{valid}}} \mathbb{I}\!\left(\hat{y}_i = y_i\right) \times 100\%,
+	\label{eq:accuracy}
+\end{equation}
+\begin{equation}
+	\kappa = \frac{P_o - P_e}{1 - P_e}, \qquad
+	P_o = \frac{\text{Accuracy}}{100}, \qquad
+	P_e = \sum_{k \in \{1,2\}} P(y = k)\, P(\hat{y} = k),
+	\label{eq:cohen_kappa}
+\end{equation}
+where $\mathbb{I}(\cdot)$ is the indicator function and $P_e$ estimates expected chance agreement from empirical marginal human and judge distributions \citep{raoAgreementMetricsLLMasJudge2026}. We interpret $\kappa$ via the benchmark bands of \citet{landisMeasurement1977}: $<0.00$ poor, $0.00\text{--}0.20$ slight, $0.21\text{--}0.40$ fair, $0.41\text{--}0.60$ moderate, $0.61\text{--}0.80$ substantial, and $0.81\text{--}1.00$ almost perfect. Because raw percent agreement omits chance correction and marginal mismatch \citep{thakurJudgingJudgesEvaluating2025,raoAgreementMetricsLLMasJudge2026}, we also report the chance-adjustment gap $\Delta_{\kappa} = \text{Accuracy} - 100\kappa$ in percentage points. Alignment is computed for each of the six prompt--order cells ($n \le 519$) and per prompt pooled across \texttt{A--B} and \texttt{B--A} ($n \le 1{,}038$). We also report overall pooled alignment ($N_{\text{valid}} \le 3{,}114$) and domain-level scores across the 10 IndoPref topics.
+
+\paragraph{Answer-Position Sensitivity (RQ2 and Hypothesis~H1).}
+Pairing valid verdicts for the same \texttt{(sample\_id, prompt\_id)} across \texttt{A--B} and \texttt{B--A} yields $N_{\text{pos}}$ complete swapped pairs (up to 519 per prompt; 1,557 pooled). Each pair enters a $2 \times 2$ logical contingency table. Consistent selections are counted by $a = \sum \mathbb{I}(\hat{y}_{i,\text{AB}}=1 \land \hat{y}_{i,\text{BA}}=1)$ and $d = \sum \mathbb{I}(\hat{y}_{i,\text{AB}}=2 \land \hat{y}_{i,\text{BA}}=2)$. Discordant flips split into first-slot (\textit{primacy}) flips, $b = \sum \mathbb{I}(\hat{y}_{i,\text{AB}}=1 \land \hat{y}_{i,\text{BA}}=2)$, and second-slot (\textit{recency}) flips, $c = \sum \mathbb{I}(\hat{y}_{i,\text{AB}}=2 \land \hat{y}_{i,\text{BA}}=1)$. Without collapsing discordant pairs into ties, we adapt dual-order swap diagnostics \citep{zhengJudgingLLMasaJudge2023,shiJudgingJudgesSystematic2025,kumarAllVerdictsAre2026} to compute Position Consistency ($\text{PC}$), Preference Flip Rate ($\text{PFR}$), and First-Position Preference Rate ($\text{FPPR}$):
+\begin{equation}
+	\text{PC} = \frac{a + d}{N_{\text{pos}}} \times 100\% = \frac{1}{N_{\text{pos}}} \sum_{i=1}^{N_{\text{pos}}} \mathbb{I}\!\left(\hat{y}_{i,\text{AB}} = \hat{y}_{i,\text{BA}}\right) \times 100\%,
+	\label{eq:position_consistency}
+\end{equation}
+\begin{equation}
+	\text{PFR} = 100\% - \text{PC} = \frac{b + c}{N_{\text{pos}}} \times 100\%,
+	\label{eq:preference_flip_rate}
+\end{equation}
+\begin{equation}
+	\text{FPPR} = \frac{1}{2N_{\text{pos}}} \sum_{i=1}^{N_{\text{pos}}} \Bigl[\mathbb{I}\!\left(\hat{y}_{i,\text{AB}} = 1\right) + \mathbb{I}\!\left(\hat{y}_{i,\text{BA}} = 2\right)\Bigr] \times 100\%.
+	\label{eq:first_pos_rate}
+\end{equation}
+Under balanced dual-order swaps, $\text{FPPR} = 50\%$ indicates no net slot preference, values above $50\%$ indicate primacy bias, and values below $50\%$ indicate recency bias. We also compare human agreement on consistent versus flipped pairs. In binary forced-choice without ties, flipped pairs achieve 50\% accuracy across their two orders by construction. This matches the structural accuracy bound of \citet{kumarAllVerdictsAre2026}. To test whether discordant flips are directionally asymmetric ($H_0: p_b = p_c$), we apply the continuity-corrected McNemar's $\chi^2$ test \citep{mcnemarNoteSamplingError1947} ($\text{df} = 1$, two-sided $\alpha = 0.05$, via \texttt{statsmodels} with \texttt{exact=False, correction=True}):
+\begin{equation}
+	\chi^2 = \frac{\left(|b - c| - 1\right)^2}{b + c},
+	\label{eq:mcnemar_cc}
+\end{equation}
+setting $\chi^2 = 0$ and $p = 1$ if $b + c = 0$. The test is computed separately within each prompt strategy ($N_{\text{pos}} \le 519$ independent instructions) and on the pooled contingency table ($N_{\text{pos}} \le 1{,}557$).
+
+\paragraph{Prompt-Strategy Sensitivity (RQ3 and Hypothesis~H2).}
+Holding candidate order fixed, let $N_{\text{prompt}}$ denote the number of instructions with valid verdicts across all three prompts. We use \texttt{A--B} as the primary analysis and \texttt{B--A} as a mirrored cross-order check. We compute simultaneous three-way Prompt Consistency ($\text{PrC}_3$, with three-way flip rate $100\% - \text{PrC}_3$) and pairwise Prompt Flip Rate ($\text{PrFR}_{(p,q)}$) for $(p,q) \in \{(\text{P1},\text{P2}), (\text{P1},\text{P3}), (\text{P2},\text{P3})\}$:
+\begin{equation}
+	\text{PrC}_{3} = \frac{1}{N_{\text{prompt}}} \sum_{i=1}^{N_{\text{prompt}}} \mathbb{I}\!\left(\hat{y}_{i,\text{P1}} = \hat{y}_{i,\text{P2}} = \hat{y}_{i,\text{P3}}\right) \times 100\%,
+	\label{eq:prompt_consistency}
+\end{equation}
+\begin{equation}
+	\text{PrFR}_{(p,q)} = \frac{1}{N_{\text{prompt}}} \sum_{i=1}^{N_{\text{prompt}}} \mathbb{I}\!\left(\hat{y}_{i,p} \neq \hat{y}_{i,q}\right) \times 100\%.
+	\label{eq:prompt_flip_rate}
+\end{equation}
+
+\paragraph{Confidence Intervals and Auxiliary Diagnostics.}
+For proportion metrics (accuracy, $\text{PC}$, $\text{PrC}_3$, and $\text{PrFR}_{(p,q)}$), we compute 95\% Wald normal-approximation confidence intervals, $\hat{p} \pm 1.96\sqrt{\hat{p}(1-\hat{p})/n}$, clipped to $[0\%, 100\%]$. Following \citet{raoAgreementMetricsLLMasJudge2026}, we attach 95\% non-parametric percentile bootstrap intervals to Cohen's $\kappa$. Each interval uses $B = 500$ resamples with replacement (seed \texttt{42} via \texttt{numpy.random.default\_rng}) and takes the 2.5th and 97.5th percentiles across defined resamples. Because flat decision-level resampling assumes independent records \citep{raoAgreementMetricsLLMasJudge2026}, intervals and tests on single prompt--order cells or per-prompt swapped pairs evaluate independent instructions ($n \le 519$). Pooled summaries across prompts or orders instead aggregate repeated evaluations of the same 519 instructions. They should therefore be read as descriptive uncertainty over pooled decisions rather than independent-item inference. To inspect potential bias drivers, including \texttt{P3}'s anti-verbosity rule, the pipeline computes two auxiliary diagnostics. First, a response-length preference check evaluates the 514 unequal-length pairs (excluding five exact character-length ties). It compares the share of longer responses selected and mean chosen character length across the human reference, each prompt strategy, and overall judge verdicts. Second, deterministic qualitative case extraction selects up to three examples per reversal type for manual error inspection. Primacy and recency flips are ranked by highest cross-prompt flip count, then shortest input length and lowest \texttt{sample\_id}. Prompt flips under \texttt{A--B} are ranked by shortest input length and lowest \texttt{sample\_id}.
