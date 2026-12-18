@@ -200,8 +200,6 @@ Pooled metrics vary sharply across IndoPref's 10 topical domains (Table~\ref{tab
 
 At the lower end, \textit{Math} and \textit{Translation} pair low human alignment with high order instability. In \textit{Math}, $\text{PC}$ drops to 22.45\% ($\text{PFR} = 77.55\%$) and $\text{FPPR}$ reaches 88.78\% ($b = 114$, $c = 0$), alongside 59.86\% accuracy and $\kappa = 0.203$. In \textit{Translation}, $\text{PC}$ is 44.64\% ($\text{PFR} = 55.36\%$) and $\text{FPPR}$ reaches 77.08\% ($b = 92$, $c = 1$), alongside 59.23\% accuracy and $\kappa = 0.159$ (slight agreement). \textit{Safety} departs from both groups: swap consistency stays at 76.81\% ($\text{FPPR} = 58.70\%$, $b/c = 28/4$), yet human alignment remains low (64.49\%, $\kappa = 0.284$).
 
-\FloatBarrier
-
 Response-length preferences over the 514 unequal-length pairs (excluding five exact character-length ties) shift across prompt strategies (Table~\ref{tab:res_verbosity}). IndoPref human annotators favor the longer response on 76.07\% of items (mean chosen length 1,310.2 characters). The holistic baseline \texttt{P1} selects the longer response at a similar rate of 77.04\% (1,320.3 characters). Under \texttt{P2} and \texttt{P3}, that share falls to 71.79\% (1,301.3 characters) and 70.62\% (1,295.0 characters), 5.45~pp below the human reference under \texttt{P3}. Over all 3,084 judge records, the longer response is selected 73.15\% of the time (mean 1,305.5 characters).
 
 \begin{table}[!htbp]
