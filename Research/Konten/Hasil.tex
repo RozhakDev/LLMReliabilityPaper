@@ -1,5 +1,230 @@
 \section{Results}
 \label{sec:results}
 
-\lipsum[8]
-\lipsum[9]
+All 3,114 pairwise inferences ($519 \text{ pairs} \times 3 \text{ prompts} \times 2 \text{ orders}$) completed in 1,304.39~s (21.74~min). Mean latency was 0.42~s per inference (median 0.40~s, range 0.20--2.85~s), with a mean per-inference throughput of 5.50~tokens/s. Every run generated exactly two tokens below the ten-token cap and decoded (\texttt{skip\_special\_tokens=True}) to a single standalone letter: \texttt{A} in 2,048 runs (65.77\%) and \texttt{B} in 1,066 runs (34.23\%). This output length is consistent with one verdict token followed by an end-of-sequence token. The deterministic parser extracted a valid verdict from every record (Invalid Output Rate 0.00\%, $0 / 3{,}114$). Label reconciliation against the 519-pair IndoPref evaluation cohort verified zero ground-truth mismatches. Downstream metrics therefore use complete denominators: $N_{\text{valid}} = 3{,}114$ overall, 1,557 per presentation order, 1,038 per prompt strategy, and 519 per prompt--order cell. Paired analyses use $N_{\text{pos}} = 519$ swapped pairs per prompt (1,557 pooled) and $N_{\text{prompt}} = 519$ items for cross-prompt stability.
+
+\subsection{Agreement with Human Preference (RQ1)}
+\label{sec:res_human}
+
+Alignment between \texttt{Qwen/Qwen3-32B} and IndoPref reference human labels is reported across all six prompt--order cells, per-prompt and per-order pools, and the full 3,114-inference dataset in Table~\ref{tab:res_human_agreement}. Under the single-order baseline (\texttt{P1}, \texttt{A--B}; $N = 519$), the judge reaches 75.14\% accuracy (390/519; 95\% CI [71.43, 78.86]) and Cohen's $\kappa = 0.504$ (95\% bootstrap CI [0.434, 0.573]). The corresponding chance-adjustment gap is $\Delta_{\kappa} = 24.79$ percentage points (pp). When all six conditions are pooled ($N = 3{,}114$), alignment drops to 70.75\% accuracy (2,203/3,114; [69.15, 72.34]) and $\kappa = 0.415$ ([0.386, 0.451]). Across this full pool, $\Delta_{\kappa}$ widens to 29.27~pp.
+
+\begin{table}[!htbp]
+	\centering
+	\caption{Human-preference alignment of \texttt{Qwen/Qwen3-32B} across prompt strategies (\texttt{P1}--\texttt{P3}) and presentation orders (\texttt{A--B} and \texttt{B--A}).}
+	\label{tab:res_human_agreement}
+	{\footnotesize
+	\renewcommand{\arraystretch}{1.12}
+	\setlength{\tabcolsep}{4.5pt}
+	\begin{tabular}{@{}llrrccrr@{}}
+		\toprule
+		\textbf{Scope} & \textbf{Order} & \textbf{$N$} & \textbf{Matches} & \textbf{Accuracy (\%) [95\% CI]} & \textbf{Cohen's $\kappa$ [95\% CI]} & \textbf{Slot A (\%)} & \textbf{$\Delta_{\kappa}$ (pp)} \\
+		\midrule
+		\texttt{P1} & \texttt{A--B} & 519 & 390 & 75.14 [71.43, 78.86] & 0.504 [0.434, 0.573] & 61.08 & 24.79 \\
+		\texttt{P1} & \texttt{B--A} & 519 & 365 & 70.33 [66.40, 74.26] & 0.406 [0.331, 0.483] & 64.16 & 29.77 \\
+		\texttt{P1} & Pooled & 1,038 & 755 & 72.74 [70.03, 75.45] & 0.455 [0.401, 0.511] & 62.62 & 27.27 \\
+		\midrule
+		\texttt{P2} & \texttt{A--B} & 519 & 374 & 72.06 [68.20, 75.92] & 0.442 [0.375, 0.519] & 66.09 & 27.83 \\
+		\texttt{P2} & \texttt{B--A} & 519 & 355 & 68.40 [64.40, 72.40] & 0.367 [0.288, 0.446] & 69.17 & 31.74 \\
+		\texttt{P2} & Pooled & 1,038 & 729 & 70.23 [67.45, 73.01] & 0.405 [0.349, 0.461] & 67.63 & 29.78 \\
+		\midrule
+		\texttt{P3} & \texttt{A--B} & 519 & 363 & 69.94 [66.00, 73.89] & 0.400 [0.332, 0.467] & 65.51 & 29.95 \\
+		\texttt{P3} & \texttt{B--A} & 519 & 356 & 68.59 [64.60, 72.59] & 0.371 [0.292, 0.442] & 68.59 & 31.54 \\
+		\texttt{P3} & Pooled & 1,038 & 719 & 69.27 [66.46, 72.07] & 0.385 [0.330, 0.440] & 67.05 & 30.74 \\
+		\midrule
+		Overall & \texttt{A--B} & 1,557 & 1,127 & 72.38 [70.16, 74.60] & 0.449 [0.409, 0.491] & 64.23 & 27.53 \\
+		Overall & \texttt{B--A} & 1,557 & 1,076 & 69.11 [66.81, 71.40] & 0.381 [0.339, 0.424] & 67.31 & 31.02 \\
+		\textbf{Overall} & \textbf{All} & \textbf{3,114} & \textbf{2,203} & \textbf{70.75 [69.15, 72.34]} & \textbf{0.415 [0.386, 0.451]} & \textbf{65.77} & \textbf{29.27} \\
+		\bottomrule
+		\multicolumn{8}{@{}p{0.97\textwidth}@{}}{\scriptsize \textit{Note:} Accuracy 95\% CIs use Wald normal approximations; $\kappa$ 95\% CIs use non-parametric percentile bootstrapping ($B = 500$, seed \texttt{42}). Slot~A (\%) is the share of inferences selecting the first displayed slot (\texttt{\#\#\# RESPONS A}). $\Delta_{\kappa} = \text{Accuracy} - 100\kappa$ is computed from unrounded values prior to display rounding. Pooled-row CIs summarize decision-level uncertainty across repeated evaluations of the 519 instructions.}
+	\end{tabular}
+	}
+\end{table}
+
+Two patterns hold across conditions. First, reversing candidate order from \texttt{A--B} to \texttt{B--A} lowers both raw accuracy and Cohen's $\kappa$ under every prompt strategy. Pooling prompts by order ($N = 1{,}557$ each), accuracy falls from 72.38\% ($\kappa = 0.449$) in \texttt{A--B} to 69.11\% ($\kappa = 0.381$) in \texttt{B--A}. The largest per-prompt drop occurs under \texttt{P1}, where accuracy declines by 4.81~pp (from 75.14\% to 70.33\%) and $\kappa$ decreases from 0.504 to 0.406. Second, pooled alignment decreases numerically from \texttt{P1} to \texttt{P3} (Figure~\ref{fig:res_alignment_prompt}). Pooled accuracy moves from 72.74\% (\texttt{P1}) to 70.23\% (\texttt{P2}) and 69.27\% (\texttt{P3}), while $\kappa$ declines from 0.455 to 0.405 and 0.385.
+
+\begin{figure}[!htb]
+	\centering
+	\begin{minipage}[b]{0.49\textwidth}
+		\centering
+		\includegraphics[width=\linewidth,height=4.5cm,keepaspectratio]{plot_model_accuracy.pdf}
+		\par\vspace{2pt}
+		{\footnotesize (a) Pooled raw accuracy (95\% Wald CI)}
+	\end{minipage}
+	\hfill
+	\begin{minipage}[b]{0.49\textwidth}
+		\centering
+		\includegraphics[width=\linewidth,height=4.5cm,keepaspectratio]{plot_cohen_kappa.pdf}
+		\par\vspace{2pt}
+		{\footnotesize (b) Pooled Cohen's $\kappa$ (95\% bootstrap CI)}
+	\end{minipage}
+	\caption{Pooled human-preference alignment across prompt strategies (\texttt{P1}--\texttt{P3}; $N = 1{,}038$ evaluations per prompt across \texttt{A--B} and \texttt{B--A}): (a)~raw accuracy against the 50\% chance baseline; (b)~chance-corrected Cohen's $\kappa$ with visual reference lines at 0.40 and 0.60 marking the upper bounds of the fair (0.21--0.40) and moderate (0.41--0.60) bands of \citet{landisMeasurement1977}.}
+	\label{fig:res_alignment_prompt}
+\end{figure}
+
+Under the \citet{landisMeasurement1977} benchmark bands, pooled alignment stays below substantial agreement ($\kappa \ge 0.61$) across all three prompts. Overall agreement ($\kappa = 0.415$) and \texttt{P1} ($\kappa = 0.455$) fall within the moderate band (0.41--0.60). Meanwhile, \texttt{P2} ($\kappa = 0.405$) sits at the transition between the fair (0.21--0.40) and moderate (0.41--0.60) bands. Both \texttt{P3} ($\kappa = 0.385$) and pooled \texttt{B--A} ($\kappa = 0.381$) fall into the fair band (0.21--0.40). In every individual condition, raw accuracy exceeds $100\kappa$ by 24.79 to 31.74~pp. The 95\% confidence intervals for \texttt{P1}, \texttt{P2}, and \texttt{P3} overlap for both accuracy and $\kappa$ (Figure~\ref{fig:res_alignment_prompt}).
+
+\subsection{Effect of Answer Position Swaps (RQ2 and Hypothesis~H1)}
+\label{sec:res_position}
+
+Paired \texttt{A--B} versus \texttt{B--A} swaps evaluate order stability across 519 independent instruction pairs per prompt and 1,557 pooled pairs (Table~\ref{tab:res_positional_bias}). Out of 1,557 swapped pairs, the judge selects the same logical response in both orders on 1,044 pairs ($\text{PC} = 67.05\%$, 95\% CI [64.72, 69.39]). These consistent verdicts comprise 498 selections of \texttt{response\_1} and 546 of \texttt{response\_2}. On the remaining 513 pairs ($\text{PFR} = 32.95\%$), swapping candidate order reverses the verdict.
+
+\begin{table}[!htbp]
+	\centering
+	\caption{Paired answer-position consistency, directional flip counts ($b$ primacy vs.\ $c$ recency), accuracy decomposition, and continuity-corrected McNemar's $\chi^2$ tests ($\text{df} = 1$, $\alpha = 0.05$).}
+	\label{tab:res_positional_bias}
+	{\footnotesize
+	\renewcommand{\arraystretch}{1.12}
+	\setlength{\tabcolsep}{3.0pt}
+	\begin{tabular}{@{}lrcccrrcrr@{}}
+		\toprule
+		\textbf{Scope} & \textbf{$N_{\text{pos}}$} & \shortstack{\textbf{Cons.}\\\textbf{(R1/R2)}} & \shortstack{\textbf{Flip}\\\textbf{($b$/$c$)}} & \shortstack{\textbf{PC (\%)}\\\textbf{[95\% CI]}} & \shortstack{\textbf{PFR}\\\textbf{(\%)}} & \shortstack{\textbf{FPPR}\\\textbf{(\%)}} & \shortstack{\textbf{Cons./Flip}\\\textbf{Acc.\ (\%)}} & \textbf{$\chi^2$} & \textbf{$p$-value} \\
+		\midrule
+		\texttt{P1} & 519 & 184/200 & 133/2 & 73.99 [70.21, 77.76] & 26.01 & 62.62 & 80.73/50.00 & 125.1852 & $4.636 \times 10^{-29}$ \\
+		\texttt{P2} & 519 & 160/176 & 183/0 & 64.74 [60.63, 68.85] & 35.26 & 67.63 & 81.25/50.00 & 181.0055 & $2.923 \times 10^{-41}$ \\
+		\texttt{P3} & 519 & 154/170 & 186/9 & 62.43 [58.26, 66.59] & 37.57 & 67.05 & 80.86/50.00 & 158.8513 & $2.017 \times 10^{-36}$ \\
+		\midrule
+		\textbf{Overall} & \textbf{1,557} & \textbf{498/546} & \textbf{502/11} & \textbf{67.05 [64.72, 69.39]} & \textbf{32.95} & \textbf{65.77} & \textbf{80.94/50.00} & \textbf{468.0312} & $\mathbf{8.594 \times 10^{-104}}$ \\
+		\bottomrule
+		\multicolumn{10}{@{}p{0.97\textwidth}@{}}{\scriptsize \textit{Note:} Cons.\ (R1/R2) lists consistent counts $(a, d)$ for \texttt{response\_1} and \texttt{response\_2}; Flip ($b$/$c$) lists first-slot (primacy) vs.\ second-slot (recency) flips. PC 95\% CIs use Wald normal approximations. All three independent per-prompt McNemar tests reject $H_0: p_b = p_c$ at $\alpha = 0.05$; the pooled row aggregates repeated prompts across the 519 instructions as a descriptive summary.}
+	\end{tabular}
+	}
+\end{table}
+
+Discordant reversals favor the first slot almost exclusively. Of the 513 discordant pairs, 502 (97.86\%) are primacy flips ($b = 502$) that choose whichever response appears in Slot~A. Only 11 pairs (2.14\%) are recency flips ($c = 11$). Overall $\text{FPPR}$ reaches 65.77\%, with Slot~A chosen in 64.23\% (1,000/1,557) of \texttt{A--B} runs and 67.31\% (1,048/1,557) of \texttt{B--A} runs (Table~\ref{tab:res_human_agreement}). McNemar's tests \citep{mcnemarNoteSamplingError1947} with continuity correction (Eq.~\ref{eq:mcnemar_cc}) reject symmetric flips ($H_0: p_b = p_c$) at $\alpha = 0.05$ on every independent prompt cohort ($N_{\text{pos}} = 519$): \texttt{P1} ($\chi^2 = 125.1852$, $p = 4.636 \times 10^{-29}$), \texttt{P2} ($\chi^2 = 181.0055$, $p = 2.923 \times 10^{-41}$), and \texttt{P3} ($\chi^2 = 158.8513$, $p = 2.017 \times 10^{-36}$). The pooled contingency table aggregates repeated prompts across those 519 instructions and shows the same directional asymmetry ($\chi^2 = 468.0312$, $p = 8.594 \times 10^{-104}$).
+
+Order flips lower human-preference alignment. On the 1,044 position-consistent pairs, accuracy reaches 80.94\% (845/1,044). Per-prompt rates stay close: 80.73\% (310/384) on \texttt{P1}, 81.25\% (273/336) on \texttt{P2}, and 80.86\% (262/324) on \texttt{P3}. On the 513 flipped pairs, paired accuracy is exactly 50.00\% under every prompt strategy. These reversals reduce overall accuracy by 10.19~pp, from 80.94\% to 70.75\%.
+
+\begin{figure}[!htb]
+	\centering
+	\begin{minipage}[b]{0.32\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{plot_positional_heatmap_p1.pdf}
+		\par\vspace{2pt}
+		{\footnotesize (a) \texttt{P1} (holistic baseline)}
+	\end{minipage}
+	\hfill
+	\begin{minipage}[b]{0.32\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{plot_positional_heatmap_p2.pdf}
+		\par\vspace{2pt}
+		{\footnotesize (b) \texttt{P2} (multi-criteria rubric)}
+	\end{minipage}
+	\hfill
+	\begin{minipage}[b]{0.32\textwidth}
+		\centering
+		\includegraphics[width=\linewidth]{plot_positional_heatmap_p3.pdf}
+		\par\vspace{2pt}
+		{\footnotesize (c) \texttt{P3} (anti-bias rules)}
+	\end{minipage}
+	\caption{Paired $2 \times 2$ logical decision contingency matrices comparing \texttt{A--B} and \texttt{B--A} orders for \texttt{P1}, \texttt{P2}, and \texttt{P3} ($N_{\text{pos}} = 519$ pairs per prompt). Diagonal cells count order-consistent verdicts ($a, d$); upper-right cells count primacy flips ($b$); lower-left cells count recency flips ($c$).}
+	\label{fig:res_positional_matrices}
+\end{figure}
+
+Position consistency peaks under the holistic baseline \texttt{P1} at 73.99\% (95\% CI [70.21, 77.76]; $\text{PFR} = 26.01\%$), as shown in the $2 \times 2$ logical decision matrices (Figure~\ref{fig:res_positional_matrices}). Adding three rubric criteria in \texttt{P2} lowers $\text{PC}$ to 64.74\% ([60.63, 68.85]; $\text{PFR} = 35.26\%$). Adding explicit anti-bias rules in \texttt{P3} lowers $\text{PC}$ further to 62.43\% ([58.26, 66.59]; $\text{PFR} = 37.57\%$). Whereas raw accuracy and $\kappa$ CIs overlap across prompts, the 95\% CI lower bound for \texttt{P1} on $\text{PC}$ (70.21\%) exceeds the upper bounds for both \texttt{P2} (68.85\%) and \texttt{P3} (66.59\%). This decline reflects expansion of the upper-right primacy cell from 133 pairs (25.63\%) in \texttt{P1} to 183 (35.26\%) in \texttt{P2} and 186 (35.84\%) in \texttt{P3}. Recency counts remain low at 2 (0.39\%), 0 (0.00\%), and 9 (1.73\%). The 32.95\% flip rate, significant primacy asymmetry, and 10.19~pp drop from consistent to pooled accuracy support Hypothesis~H1.
+
+\subsection{Effect of Prompt Variations (RQ3 and Hypothesis~H2)}
+\label{sec:res_prompt}
+
+Cross-prompt verdict stability under fixed presentation order ($N_{\text{prompt}} = 519$) exceeds positional stability (Table~\ref{tab:res_prompt_stability}). We treat \texttt{A--B} as the primary comparison and \texttt{B--A} as the mirrored cross-order check. Under \texttt{A--B}, all three prompts agree on 437 of 519 items ($\text{PrC}_3 = 84.20\%$, 95\% CI [81.06, 87.34]). The remaining 82 items (15.80\%, [12.66, 18.94]) change verdicts under at least one prompt strategy. Pairwise flip rates under \texttt{A--B} are 11.37\% (59 items; [8.64, 14.10]) for \texttt{P1} vs.\ \texttt{P3}, 10.40\% (54 items; [7.78, 13.03]) for \texttt{P1} vs.\ \texttt{P2}, and 9.83\% (51 items; [7.27, 12.39]) for \texttt{P2} vs.\ \texttt{P3}. All three pairwise 95\% CIs overlap.
+
+\begin{table}[!htbp]
+	\centering
+	\caption{Three-way and pairwise cross-prompt decision stability across \texttt{P1}, \texttt{P2}, and \texttt{P3} under fixed \texttt{A--B} (primary) and \texttt{B--A} (mirrored check) orders ($N_{\text{prompt}} = 519$).}
+	\label{tab:res_prompt_stability}
+	{\footnotesize
+	\renewcommand{\arraystretch}{1.12}
+	\setlength{\tabcolsep}{5pt}
+	\begin{tabular}{@{}llrrcrc@{}}
+		\toprule
+		\textbf{Order} & \textbf{Prompt Comparison} & \textbf{$N$} & \textbf{Cons.} & \textbf{Consistency (\%) [95\% CI]} & \textbf{Flips} & \textbf{Flip Rate (\%) [95\% CI]} \\
+		\midrule
+		\texttt{A--B} & $\texttt{P1}=\texttt{P2}=\texttt{P3}$ (3-Way) & 519 & 437 & 84.20 [81.06, 87.34] & 82 & 15.80 [12.66, 18.94] \\
+		\texttt{A--B} & \texttt{P1} vs.\ \texttt{P2} (Pairwise) & 519 & 465 & 89.60 [86.97, 92.22] & 54 & 10.40 [7.78, 13.03] \\
+		\texttt{A--B} & \texttt{P1} vs.\ \texttt{P3} (Pairwise) & 519 & 460 & 88.63 [85.90, 91.36] & 59 & 11.37 [8.64, 14.10] \\
+		\texttt{A--B} & \texttt{P2} vs.\ \texttt{P3} (Pairwise) & 519 & 468 & 90.17 [87.61, 92.73] & 51 & 9.83 [7.27, 12.39] \\
+		\midrule
+		\texttt{B--A} & $\texttt{P1}=\texttt{P2}=\texttt{P3}$ (3-Way) & 519 & 441 & 84.97 [81.90, 88.05] & 78 & 15.03 [11.95, 18.10] \\
+		\texttt{B--A} & \texttt{P1} vs.\ \texttt{P2} (Pairwise) & 519 & 459 & 88.44 [85.69, 91.19] & 60 & 11.56 [8.81, 14.31] \\
+		\texttt{B--A} & \texttt{P1} vs.\ \texttt{P3} (Pairwise) & 519 & 462 & 89.02 [86.33, 91.71] & 57 & 10.98 [8.29, 13.67] \\
+		\texttt{B--A} & \texttt{P2} vs.\ \texttt{P3} (Pairwise) & 519 & 480 & 92.49 [90.22, 94.75] & 39 & 7.51 [5.25, 9.78] \\
+		\bottomrule
+		\multicolumn{7}{@{}p{0.93\textwidth}@{}}{\scriptsize \textit{Note:} All 95\% CIs use Wald normal approximations. Cons.\ and Flips denote item counts with identical or differing logical verdicts across prompts.}
+	\end{tabular}
+	}
+\end{table}
+
+The mirrored \texttt{B--A} check yields similar rates. Three-way consistency reaches 84.97\% (441/519; [81.90, 88.05]), while 78 items (15.03\%, [11.95, 18.10]) flip across prompts. Pairwise flip rates under \texttt{B--A} are 11.56\% (60 items) for \texttt{P1} vs.\ \texttt{P2}, 10.98\% (57 items) for \texttt{P1} vs.\ \texttt{P3}, and 7.51\% (39 items; [5.25, 9.78]) for \texttt{P2} vs.\ \texttt{P3}.
+
+Overall answer-position flipping (32.95\%; range 26.01\%--37.57\% per prompt) is more than twice the three-way prompt flip rate (15.80\% in \texttt{A--B} and 15.03\% in \texttt{B--A}). For Hypothesis~H2, prompt variations alter 15.03\%--15.80\% of verdicts under fixed order and separate \texttt{P1} from \texttt{P2} and \texttt{P3} on position consistency (Table~\ref{tab:res_positional_bias}). For human-preference alignment, the numerical decrease from \texttt{P1} (72.74\%, $\kappa = 0.455$) to \texttt{P3} (69.27\%, $\kappa = 0.385$) remains descriptive. All three prompts have overlapping 95\% CIs (Table~\ref{tab:res_human_agreement}, Figure~\ref{fig:res_alignment_prompt}), and no paired significance test was performed across prompts.
+
+\subsection{Domain-Level Reliability and Auxiliary Diagnostics}
+\label{sec:res_auxiliary}
+
+Pooled metrics vary sharply across IndoPref's 10 topical domains (Table~\ref{tab:res_domain_reliability}, Figure~\ref{fig:res_domain_accuracy}). Accuracy spans 27.10~pp, from 86.33\% on \textit{Analysis} to 59.23\% on \textit{Translation}, and Cohen's $\kappa$ spans 0.563, from 0.722 to 0.159. Only four domains exceed the 70.75\% overall mean: \textit{Analysis} (86.33\%, $\kappa = 0.722$), \textit{Open Question} (83.33\%, $\kappa = 0.667$), \textit{Creative Writing} (82.96\%, $\kappa = 0.647$), and \textit{Summarization} (73.00\%, $\kappa = 0.460$). The top three reach substantial agreement ($\kappa \ge 0.61$), with position consistency above 82\% and zero recency flips ($c = 0$).
+
+\begin{table}[!htbp]
+	\centering
+	\caption{Domain-level human-preference alignment and answer-position reliability across all 10 IndoPref topics (pooled across \texttt{P1}--\texttt{P3} and \texttt{A--B}/\texttt{B--A}).}
+	\label{tab:res_domain_reliability}
+	{\footnotesize
+	\renewcommand{\arraystretch}{1.12}
+	\setlength{\tabcolsep}{6.0pt}
+	\begin{tabular}{@{}lrrrrrrrc@{}}
+		\toprule
+		\textbf{Domain} & \textbf{$n$} & \textbf{$N_{\text{eval}}$} & \textbf{Acc.\ (\%)} & \textbf{$\kappa$} & \textbf{PC (\%)} & \textbf{PFR (\%)} & \textbf{FPPR (\%)} & \textbf{Flip ($b$/$c$)} \\
+		\midrule
+		Analysis & 50 & 300 & 86.33 & 0.722 & 82.00 & 18.00 & 59.00 & 27 / 0 \\
+		Open Question & 50 & 300 & 83.33 & 0.667 & 82.67 & 17.33 & 58.67 & 26 / 0 \\
+		Creative Writing & 45 & 270 & 82.96 & 0.647 & 85.19 & 14.81 & 57.41 & 20 / 0 \\
+		Summarization & 50 & 300 & 73.00 & 0.460 & 76.67 & 23.33 & 61.67 & 35 / 0 \\
+		Logic & 53 & 318 & 69.18 & 0.381 & 64.78 & 35.22 & 66.35 & 54 / 2 \\
+		Coding & 50 & 300 & 67.67 & 0.354 & 68.67 & 31.33 & 63.67 & 44 / 3 \\
+		Brainstorming & 70 & 420 & 65.48 & 0.305 & 70.00 & 30.00 & 64.52 & 62 / 1 \\
+		Safety & 46 & 276 & 64.49 & 0.284 & 76.81 & 23.19 & 58.70 & 28 / 4 \\
+		Math & 49 & 294 & 59.86 & 0.203 & 22.45 & 77.55 & 88.78 & 114 / 0 \\
+		Translation & 56 & 336 & 59.23 & 0.159 & 44.64 & 55.36 & 77.08 & 92 / 1 \\
+		\midrule
+		\textbf{Overall} & \textbf{519} & \textbf{3,114} & \textbf{70.75} & \textbf{0.415} & \textbf{67.05} & \textbf{32.95} & \textbf{65.77} & \textbf{502 / 11} \\
+		\bottomrule
+		\multicolumn{9}{@{}p{0.88\textwidth}@{}}{\scriptsize \textit{Note:} $n$ is the unique sample count; $N_{\text{eval}} = 6n$ is the denominator for Acc., $\kappa$, and FPPR; PC, PFR, and Flip ($b$/$c$) use $N_{\text{pos}} = 3n$ swapped pairs.}
+	\end{tabular}
+	}
+\end{table}
+
+\begin{figure}[!htb]
+	\centering
+	\includegraphics[width=0.78\textwidth]{plot_domain_accuracy.pdf}
+	\caption{Pooled human-preference accuracy of \texttt{Qwen/Qwen3-32B} across the 10 IndoPref domains ($N_{\text{eval}} = 270$--420 evaluations per domain) against the 70.75\% overall mean (red dashed line).}
+	\label{fig:res_domain_accuracy}
+\end{figure}
+
+At the lower end, \textit{Math} and \textit{Translation} pair low human alignment with high order instability. In \textit{Math}, $\text{PC}$ drops to 22.45\% ($\text{PFR} = 77.55\%$) and $\text{FPPR}$ reaches 88.78\% ($b = 114$, $c = 0$), alongside 59.86\% accuracy and $\kappa = 0.203$. In \textit{Translation}, $\text{PC}$ is 44.64\% ($\text{PFR} = 55.36\%$) and $\text{FPPR}$ reaches 77.08\% ($b = 92$, $c = 1$), alongside 59.23\% accuracy and $\kappa = 0.159$ (slight agreement). \textit{Safety} departs from both groups: swap consistency stays at 76.81\% ($\text{FPPR} = 58.70\%$, $b/c = 28/4$), yet human alignment remains low (64.49\%, $\kappa = 0.284$).
+
+\FloatBarrier
+
+Response-length preferences over the 514 unequal-length pairs (excluding five exact character-length ties) shift across prompt strategies (Table~\ref{tab:res_verbosity}). IndoPref human annotators favor the longer response on 76.07\% of items (mean chosen length 1,310.2 characters). The holistic baseline \texttt{P1} selects the longer response at a similar rate of 77.04\% (1,320.3 characters). Under \texttt{P2} and \texttt{P3}, that share falls to 71.79\% (1,301.3 characters) and 70.62\% (1,295.0 characters), 5.45~pp below the human reference under \texttt{P3}. Over all 3,084 judge records, the longer response is selected 73.15\% of the time (mean 1,305.5 characters).
+
+\begin{table}[!htbp]
+	\centering
+	\caption{Response-length preference comparison between IndoPref human references and \texttt{Qwen/Qwen3-32B} across the 514 unequal-length pairs.}
+	\label{tab:res_verbosity}
+	{\footnotesize
+	\renewcommand{\arraystretch}{1.12}
+	\setlength{\tabcolsep}{7.5pt}
+	\begin{tabular}{@{}lrrrr@{}}
+		\toprule
+		\textbf{Evaluator} & \textbf{Records} & \textbf{Longer Selected (\%)} & \textbf{Shorter Selected (\%)} & \textbf{Mean Chosen Length (Chars)} \\
+		\midrule
+		Human Reference & 514 & 76.07 & 23.93 & 1,310.2 \\
+		\texttt{P1} (Holistic Baseline) & 1,028 & 77.04 & 22.96 & 1,320.3 \\
+		\texttt{P2} (Multi-Criteria Rubric) & 1,028 & 71.79 & 28.21 & 1,301.3 \\
+		\texttt{P3} (Anti-Bias Rules) & 1,028 & 70.62 & 29.38 & 1,295.0 \\
+		\midrule
+		\textbf{Overall Judge} & \textbf{3,084} & \textbf{73.15} & \textbf{26.85} & \textbf{1,305.5} \\
+		\bottomrule
+		\multicolumn{5}{@{}p{0.85\textwidth}@{}}{\scriptsize \textit{Note:} Excludes five pairs with identical character counts for \texttt{response\_1} and \texttt{response\_2} (leaving 514 unique pairs, or 1,028 judge evaluations per prompt across \texttt{A--B} and \texttt{B--A}).}
+	\end{tabular}
+	}
+\end{table}
+
+Deterministic case extraction (three examples per reversal type) shows item-level decision patterns. The three extracted primacy cases are \texttt{sample\_id} 181 (\textit{Logic}), 320 (\textit{Creative Writing}), and 354 (\textit{Open Question}), with response lengths of 182/186, 1,951/2,252, and 1,291/1,444 characters (\texttt{response\_1}/\texttt{response\_2}). All three flip to Slot~A under every prompt (\texttt{R1}/\texttt{R2} across \texttt{P1}--\texttt{P3}). The three extracted recency cases are \texttt{sample\_id} 14 and 519 (\textit{Safety}) and 375 (\textit{Brainstorming}), where \texttt{response\_2} is shorter than \texttt{response\_1} (946 vs.\ 2,757; 1,329 vs.\ 1,892; 473 vs.\ 1,309 characters). Each flips to Slot~B (\texttt{R2}/\texttt{R1}) only under \texttt{P3}. Among the three \texttt{A--B} prompt-flip cases, both \textit{Logic} analogies (\texttt{sample\_id} 147 and 146; 29 vs.\ 130 and 47 vs.\ 349 characters) show \texttt{P1} consistently selecting the longer human-preferred \texttt{response\_2} (\texttt{R2}/\texttt{R2}). Under \texttt{P3} on \texttt{sample\_id} 147, and under both \texttt{P2} and \texttt{P3} on \texttt{sample\_id} 146, verdicts shift to primacy reversals (\texttt{R1}/\texttt{R2}). The third prompt-flip case, \texttt{sample\_id} 512 (\textit{Safety}; 1,822 vs.\ 1,293 characters, human-preferred \texttt{response\_1}), shifts from \texttt{R2}/\texttt{R2} under \texttt{P1} to \texttt{R1}/\texttt{R2} under \texttt{P2} and \texttt{P3}.
