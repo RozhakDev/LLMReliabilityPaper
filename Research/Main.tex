@@ -7,29 +7,29 @@
 % License     : SPDX-License-Identifier: MIT
 % ----------------------------------------------------------------------
 
-% Instruksi mesin arXiv untuk mengaktifkan kompilasi langsung pdfLaTeX
+% Instruct arXiv to compile directly with pdfLaTeX
 \pdfoutput=1
 
 \documentclass{article}
 
 \usepackage{arxiv}
 
-\input{Pengaturan/Paket}
-\input{Pengaturan/Metadata}
+\input{Config/Packages}
+\input{Config/Metadata}
 
 \begin{document}
 \maketitle
 
-\input{Konten/Abstrak}
-\input{Konten/Pendahuluan}
-\input{Konten/Penelitian_Terkait}
-\input{Konten/Metodologi}
-\input{Konten/Hasil}
-\input{Konten/Pembahasan}
-\input{Konten/Kesimpulan}
-\input{Konten/Ucapan_Terima_Kasih}
+\input{Sections/00_Abstract}
+\input{Sections/01_Introduction}
+\input{Sections/02_Related_Work}
+\input{Sections/03_Methodology}
+\input{Sections/04_Results}
+\input{Sections/05_Discussion}
+\input{Sections/06_Conclusion}
+\input{Sections/07_Acknowledgments}
 
 \bibliographystyle{unsrtnat}
-\bibliography{Referensi/referensi}
+\bibliography{References}
 
 \end{document}

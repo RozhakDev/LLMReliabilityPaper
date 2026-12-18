@@ -9,9 +9,9 @@ Repositori ini berisi draf dua artikel ilmiah mengenai reliabilitas *LLM-as-a-Ju
 
 ## Struktur Direktori
 
-- `Literatur/` : Matriks tinjauan pustaka (`Literature_Review.md`) dan kumpulan PDF referensi (`Jurnal/`).
-- `Research/` : Berkas LaTeX untuk artikel adaptasi skripsi.
-- `Review/` : Berkas LaTeX untuk artikel *literature review*.
+- `Literature/` : Matriks tinjauan pustaka (`Literature_Review.md`) dan kumpulan PDF referensi (`Papers/`).
+- `Research/` : Berkas LaTeX untuk artikel penelitian empiris adaptasi Tugas Akhir (`Main.tex`, `References.bib`, `Config/`, `Figures/`, `Sections/`).
+- `Review/` : Berkas LaTeX untuk artikel *literature review* (`Main.tex`, `References.bib`, `Config/`, `Figures/`, `Sections/`).
 
 ## Status
 

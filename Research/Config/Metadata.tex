@@ -1,9 +1,9 @@
-% Identitas dokumen dan data kepenulisan
-\title{Reliability Challenges in LLM-as-a-Judge: A Review of Human Agreement, Evaluation Bias, and Prompt Sensitivity}
+% Document title and author metadata
+\title{Reliability Analysis of LLM-as-a-Judge under Prompt and Answer Position Variations in Indonesian}
 
-% Pilihan format blok kepenulisan:
-% \uniqueAffiliationtrue  : Format standar (afiliasi tertera di bawah nama masing-masing)
-% \uniqueAffiliationfalse : Format terpusat ringkas (authblk)
+% Author block layout option:
+% \uniqueAffiliationtrue  : Standard layout (affiliation listed under each author)
+% \uniqueAffiliationfalse : Compact centered layout (authblk)
 \newif\ifuniqueAffiliation
 \uniqueAffiliationfalse
 
@@ -25,8 +25,6 @@
     \usepackage{authblk}
     \renewcommand\Authfont{\bfseries}
     \setlength{\affilsep}{0.2em}
-    % Aktifkan kembali baris berikut bila ORCID resmi penulis sudah tersedia:
-    % \newbox{\orcid}\sbox{\orcid}{\includegraphics[scale=0.06]{orcid.pdf}}
 
     \author{Rozhak\thanks{Corresponding author: \texttt{rozhak@student.telkomuniversity.ac.id}}}
     \author{Andi Prademon Yunus\thanks{\texttt{andiay@telkomuniversity.ac.id}}}
@@ -34,13 +32,13 @@
     \affil{Telkom University}
 \fi
 
-% Header halaman
-\renewcommand{\shorttitle}{Reliability Challenges in LLM-as-a-Judge}
+% Running header
+\renewcommand{\shorttitle}{Reliability Analysis of Indonesian LLM-as-a-Judge}
 
-% Metadata berkas PDF
+% PDF metadata
 \hypersetup{
-    pdftitle={Reliability Challenges in LLM-as-a-Judge: A Review of Human Agreement, Evaluation Bias, and Prompt Sensitivity},
+    pdftitle={Reliability Analysis of LLM-as-a-Judge under Prompt and Answer Position Variations in Indonesian},
     pdfsubject={cs.CL, cs.AI},
     pdfauthor={Rozhak, Andi Prademon Yunus, Nisrina Hanifa Setiono},
-    pdfkeywords={LLM-as-a-Judge, Human Agreement, Position Bias, Prompt Sensitivity, Reliability},
+    pdfkeywords={LLM-as-a-Judge, Pairwise Evaluation, Position Bias, Prompt Sensitivity, Human-Preference Alignment, Indonesian NLP},
 }
